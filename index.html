@@ -97,7 +97,7 @@ mark { background: none; color: inherit; }
 .hero .row { margin-top: clamp(18px, 3vh, 34px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; }
 .hero .lead { max-width: 27em; font-size: clamp(15px, 1.5vw, 19px); color: var(--ink-soft); }
 .hero .cta { display: flex; flex-wrap: wrap; gap: 10px; }
-.reel { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); overflow: hidden; background: var(--night);
+.reel { position: absolute; left: 50%; bottom: calc(max(0px, (var(--vh) * 100 - 860px) / 2) * var(--p, 0)); transform: translateX(-50%); overflow: hidden; background: var(--night); max-width: 1680px; max-height: 860px;
   width: calc((100% - var(--gutter) * 2) * (1 - var(--p, 0)) + 100% * var(--p, 0));
   height: calc(var(--vh) * 31 + var(--vh) * 69 * var(--p, 0)); }
 .reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: fade 20s infinite; }
@@ -327,10 +327,10 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
       </div>
     </div>
     <div class="reel" aria-hidden="true">
-      <img src="img/hero-1.webp" alt="" fetchpriority="high" style="object-position:50% 22%">
-      <img src="img/hero-2.webp" alt="" style="object-position:50% 28%">
-      <img src="img/hero-3.webp" alt="" style="object-position:55% 36%">
-      <img src="img/hero-4.webp" alt="" style="object-position:50% 52%">
+      <img src="img/hero-1-4k.webp" alt="" fetchpriority="high" style="object-position:50% 22%">
+      <img src="img/hero-2-4k.webp" alt="" style="object-position:50% 28%">
+      <img src="img/hero-3-4k.webp" alt="" style="object-position:55% 36%">
+      <img src="img/hero-4-4k.webp" alt="" style="object-position:50% 52%">
       <div class="hud t"><span class="rec"><i></i>REC</span><span id="tc">00:00:00:00</span></div>
       <div class="hud b"><span>CMDMT REEL 2026</span><span>4K · 23.976</span></div>
       <p class="reel-line">컨셉부터 편집까지,<br>한 사람이 책임집니다.</p>
@@ -681,7 +681,7 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 화면 높이 단위. 틀이 지나치게 길게 잡혀도 섹션이 과하게 커지지 않도록 상한을 둔다.
-  function setVh() { root.style.setProperty('--vh', Math.min(window.innerHeight, 1000) / 100 + 'px'); }
+  function setVh() { root.style.setProperty('--vh', window.innerHeight / 100 + 'px'); }
   setVh(); window.addEventListener('resize', setVh);
 
   // 문장을 낱말로 나눠 스크롤만큼 채운다
