@@ -199,6 +199,21 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
 .m-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 18px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--paper); z-index: 2; }
 .m-close { width: 38px; height: 38px; font-size: 22px; line-height: 1; border: 1px solid var(--ink); } .m-close:hover { background: var(--ink); color: var(--paper); }
 .player { aspect-ratio: 16 / 9; background: #000; } .player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.idx { border-top: 1px solid var(--ink); padding: clamp(28px, 3.4vw, 48px) 0 clamp(60px, 8vw, 120px); }
+.idx-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
+.idx .no { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--ink-mute); }
+.idx-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.idx-tabs button { padding: 9px 14px; border: 1px solid var(--line); color: var(--ink-soft); font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
+.idx-tabs button i { font-style: normal; opacity: .6; margin-left: 4px; }
+.idx-tabs button:hover { border-color: var(--ink); color: var(--ink); }
+.idx-tabs button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.idx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 14px; }
+.work.mini[hidden] { display: none; }
+.work.mini .meta { display: block; margin-top: 10px; }
+.work.mini .wt { font-size: 14px; font-weight: 700; line-height: 1.4; letter-spacing: -.01em; }
+.work.mini .cl { margin-top: 4px; text-align: left; max-width: none; }
+@media (max-width: 1100px) { .idx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .idx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px; } }
 .reel-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
 .reel-tabs button { padding: 9px 14px; border: 1px solid var(--line-night); color: var(--on-night-soft); font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
 .reel-tabs button i { font-style: normal; opacity: .6; margin-left: 4px; }
@@ -412,6 +427,31 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
           <span class="meta"><span class="wt">13픽쳐쇼</span><span class="cl">Camdiment Original</span></span>
           <span class="ds">자체 기획·제작 단편 시리즈</span>
         </button>
+      </div>
+    </div>
+  
+    <div class="idx" id="index">
+      <div class="idx-head">
+        <p class="no">INDEX — 편별 보기</p>
+        <div class="idx-tabs" role="group" aria-label="작업별 보기"><button type="button" class="on" data-f="all">전체 <i>16</i></button><button type="button" data-f="kream">KREAM <i>12</i></button><button type="button" data-f="original">13픽쳐쇼 <i>4</i></button></div>
+      </div>
+      <div class="idx-grid">
+      <button class="work mini" type="button" data-g="kream" data-key="kream" data-n="1" data-yt="HNIxYae2C9Y" data-client="KREAM" data-title="에어조던1 입문자 추천" data-meta="KREAM ‘슈펙트럼’ · 유튜브" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/HNIxYae2C9Y/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/HNIxYae2C9Y/mqdefault.jpg'" alt="에어조던1 입문자 추천" loading="lazy"></span><span class="meta"><span class="wt">에어조던1 입문자 추천</span><span class="cl">KREAM</span></span></button>
+      <button class="work mini" type="button" data-g="kream" data-key="kream" data-n="1" data-yt="rrFd50UZn8E" data-client="KREAM" data-title="나이키 NRG 셋업 사이즈 가이드" data-meta="KREAM ‘슈펙트럼’ · 유튜브" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/rrFd50UZn8E/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/rrFd50UZn8E/mqdefault.jpg'" alt="나이키 NRG 셋업 사이즈 가이드" loading="lazy"></span><span class="meta"><span class="wt">나이키 NRG 셋업 사이즈 가이드</span><span class="cl">KREAM</span></span></button>
+      <button class="work mini" type="button" data-g="kream" data-key="kream" data-n="1" data-yt="Cs8EDFxBeyc" data-client="KREAM" data-title="뉴발란스 574부터 992까지 실착 리뷰" data-meta="KREAM ‘슈펙트럼’ · 유튜브" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/Cs8EDFxBeyc/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Cs8EDFxBeyc/mqdefault.jpg'" alt="뉴발란스 574부터 992까지 실착 리뷰" loading="lazy"></span><span class="meta"><span class="wt">뉴발란스 574부터 992까지 실착 리뷰</span><span class="cl">KREAM</span></span></button>
+      <button class="work mini" type="button" data-g="kream" data-key="kream" data-n="1" data-yt="vDSYMPZX-9Y" data-client="KREAM" data-title="크롬하츠 후드 실착 리뷰" data-meta="KREAM ‘슈펙트럼’ · 유튜브" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/vDSYMPZX-9Y/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/vDSYMPZX-9Y/mqdefault.jpg'" alt="크롬하츠 후드 실착 리뷰" loading="lazy"></span><span class="meta"><span class="wt">크롬하츠 후드 실착 리뷰</span><span class="cl">KREAM</span></span></button>
+      <button class="work mini" type="button" data-g="kream" data-key="kream" data-n="1" data-yt="h8axjj9xHSY" data-client="KREAM" data-title="사무실 슬리퍼, 어디까지 신어봤니" data-meta="KREAM ‘슈펙트럼’ · 유튜브" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/h8axjj9xHSY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/h8axjj9xHSY/mqdefault.jpg'" alt="사무실 슬리퍼, 어디까지 신어봤니" loading="lazy"></span><span class="meta"><span class="wt">사무실 슬리퍼, 어디까지 신어봤니</span><span class="cl">KREAM</span></span></button>
+      <button class="work mini" type="button" data-g="kream" data-key="kream" data-n="1" data-yt="yu2Bh3BUoP0" data-client="KREAM" data-title="아크테릭스 아우터 총정리" data-meta="KREAM ‘슈펙트럼’ · 유튜브" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/yu2Bh3BUoP0/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/yu2Bh3BUoP0/mqdefault.jpg'" alt="아크테릭스 아우터 총정리" loading="lazy"></span><span class="meta"><span class="wt">아크테릭스 아우터 총정리</span><span class="cl">KREAM</span></span></button>
+      <button class="work mini" type="button" data-g="kream" data-key="kream" data-n="1" data-yt="99gxpH9s0sg" data-client="KREAM" data-title="아디다스 아딜렛22 리뷰" data-meta="KREAM ‘슈펙트럼’ · 유튜브" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/99gxpH9s0sg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/99gxpH9s0sg/mqdefault.jpg'" alt="아디다스 아딜렛22 리뷰" loading="lazy"></span><span class="meta"><span class="wt">아디다스 아딜렛22 리뷰</span><span class="cl">KREAM</span></span></button>
+      <button class="work mini" type="button" data-g="kream" data-key="kream" data-n="1" data-yt="HAT-COfZJLQ" data-client="KREAM" data-title="나이키 맥 언박싱" data-meta="KREAM ‘슈펙트럼’ · 유튜브" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/HAT-COfZJLQ/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/HAT-COfZJLQ/mqdefault.jpg'" alt="나이키 맥 언박싱" loading="lazy"></span><span class="meta"><span class="wt">나이키 맥 언박싱</span><span class="cl">KREAM</span></span></button>
+      <button class="work mini" type="button" data-g="kream" data-key="kream" data-n="1" data-yt="PZLjIKcQ5LA" data-client="KREAM" data-title="에어포스 미드 리뷰" data-meta="KREAM ‘슈펙트럼’ · 유튜브" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/PZLjIKcQ5LA/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/PZLjIKcQ5LA/mqdefault.jpg'" alt="에어포스 미드 리뷰" loading="lazy"></span><span class="meta"><span class="wt">에어포스 미드 리뷰</span><span class="cl">KREAM</span></span></button>
+      <button class="work mini" type="button" data-g="kream" data-key="kream" data-n="1" data-yt="UPuar9J8K7g" data-client="KREAM" data-title="조던1 시카고 로스트 앤 파운드" data-meta="KREAM ‘슈펙트럼’ · 유튜브" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/UPuar9J8K7g/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/UPuar9J8K7g/mqdefault.jpg'" alt="조던1 시카고 로스트 앤 파운드" loading="lazy"></span><span class="meta"><span class="wt">조던1 시카고 로스트 앤 파운드</span><span class="cl">KREAM</span></span></button>
+      <button class="work mini" type="button" data-g="kream" data-key="kream" data-n="1" data-yt="5esjdXD3Tng" data-client="KREAM" data-title="이지 폼러너 리뷰" data-meta="KREAM ‘슈펙트럼’ · 유튜브" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/5esjdXD3Tng/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/5esjdXD3Tng/mqdefault.jpg'" alt="이지 폼러너 리뷰" loading="lazy"></span><span class="meta"><span class="wt">이지 폼러너 리뷰</span><span class="cl">KREAM</span></span></button>
+      <button class="work mini" type="button" data-g="kream" data-key="kream" data-n="1" data-yt="-8tY5ouGaV4" data-client="KREAM" data-title="클락스 A to Z" data-meta="KREAM ‘슈펙트럼’ · 유튜브" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/-8tY5ouGaV4/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/-8tY5ouGaV4/mqdefault.jpg'" alt="클락스 A to Z" loading="lazy"></span><span class="meta"><span class="wt">클락스 A to Z</span><span class="cl">KREAM</span></span></button>
+      <button class="work mini" type="button" data-g="original" data-key="original" data-n="1" data-yt="yN18m1vBy7o" data-client="13픽쳐쇼" data-title="그래서 죽이기로 했다" data-meta="13픽쳐쇼 · 단편" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/yN18m1vBy7o/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/yN18m1vBy7o/mqdefault.jpg'" alt="그래서 죽이기로 했다" loading="lazy"></span><span class="meta"><span class="wt">그래서 죽이기로 했다</span><span class="cl">13픽쳐쇼</span></span></button>
+      <button class="work mini" type="button" data-g="original" data-key="original" data-n="1" data-yt="iDO-h92wHLQ" data-client="13픽쳐쇼" data-title="위험한 취업" data-meta="13픽쳐쇼 · 단편" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/iDO-h92wHLQ/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/iDO-h92wHLQ/mqdefault.jpg'" alt="위험한 취업" loading="lazy"></span><span class="meta"><span class="wt">위험한 취업</span><span class="cl">13픽쳐쇼</span></span></button>
+      <button class="work mini" type="button" data-g="original" data-key="original" data-n="1" data-yt="ciDeglgqtmY" data-client="13픽쳐쇼" data-title="신병 1부" data-meta="13픽쳐쇼 · 단편" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/ciDeglgqtmY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ciDeglgqtmY/mqdefault.jpg'" alt="신병 1부" loading="lazy"></span><span class="meta"><span class="wt">신병 1부</span><span class="cl">13픽쳐쇼</span></span></button>
+      <button class="work mini" type="button" data-g="original" data-key="original" data-n="1" data-yt="Levjojjj_qU" data-client="13픽쳐쇼" data-title="신병 2부" data-meta="13픽쳐쇼 · 단편" data-desc=""><span class="shot"><img src="https://i.ytimg.com/vi/Levjojjj_qU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Levjojjj_qU/mqdefault.jpg'" alt="신병 2부" loading="lazy"></span><span class="meta"><span class="wt">신병 2부</span><span class="cl">13픽쳐쇼</span></span></button>
       </div>
     </div>
   </div>
@@ -682,6 +722,12 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
   rd.addEventListener('click', function (e) { if (e.target === rd) rd.close(); });
   rd.addEventListener('close', function () { rf.textContent = ''; });
   rd.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') rshow(ri - 1); if (e.key === 'ArrowRight') rshow(ri + 1); });
+  document.querySelectorAll('.idx-tabs button').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.idx-tabs button').forEach(function (x) { x.classList.toggle('on', x === t); });
+      document.querySelectorAll('.work.mini').forEach(function (b) { b.hidden = t.dataset.f !== 'all' && b.dataset.g !== t.dataset.f; });
+    });
+  });
   document.getElementById('m-prev').addEventListener('click', function () { show(idx - 1); });
   document.getElementById('m-next').addEventListener('click', function () { show(idx + 1); });
   document.getElementById('m-close').addEventListener('click', function () { modal.close(); });
