@@ -342,8 +342,8 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
         <p class="tags"><span>유튜브 채널</span><span>브랜드 시리즈</span><span>롱폼 + 숏폼</span></p>
       </div>
       <div class="list">
-        <button class="work" type="button" data-key="kream" data-n="6" data-client="KREAM" data-title="KREAM ‘슈펙트럼’" data-meta="유튜브 채널 제작·운영 4년 · 누적 조회 153만 회" data-desc="패션 커머스 플랫폼 KREAM의 유튜브 채널을 4년간 기획하고 제작했습니다. 매달 롱폼과 숏폼을 함께 만들었습니다.">
-          <span class="shot"><img src="img/kream-1.jpg" alt="KREAM 슈펙트럼 영상 화면" loading="lazy"><span class="play">VIEW ▶</span></span>
+        <button class="work" type="button" data-key="kream" data-yt="HNIxYae2C9Y,rrFd50UZn8E,Cs8EDFxBeyc,vDSYMPZX-9Y,h8axjj9xHSY,yu2Bh3BUoP0" data-n="6" data-client="KREAM" data-title="KREAM ‘슈펙트럼’" data-meta="유튜브 채널 제작·운영 4년 · 누적 조회 153만 회" data-desc="패션 커머스 플랫폼 KREAM의 유튜브 채널을 4년간 기획하고 제작했습니다. 매달 롱폼과 숏폼을 함께 만들었습니다.">
+          <span class="shot"><img src="https://i.ytimg.com/vi/HNIxYae2C9Y/maxresdefault.jpg" onerror="this.onerror=null;this.src='img/kream-1.jpg'" alt="KREAM 슈펙트럼 영상 화면" loading="lazy"><span class="play">VIEW ▶</span></span>
           <span class="meta"><span class="wt">KREAM ‘슈펙트럼’</span><span class="cl">KREAM</span></span>
           <span class="ds">채널 제작·운영 4년 · 누적 조회 153만 회</span>
         </button>
@@ -407,8 +407,8 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
         <p class="tags"><span>단편 시리즈</span><span>유튜브 67만</span><span>릴스 130만</span></p>
       </div>
       <div class="list">
-        <button class="work" type="button" data-key="original" data-video="yN18m1vBy7o" data-n="6" data-client="Camdiment Original" data-title="13픽쳐쇼" data-meta="자체 기획·제작 단편 시리즈 · 유튜브 단편 67만 회 · 인스타그램 릴스 130만 회" data-desc="기획과 각본, 연출, 편집을 모두 내부에서 하는 단편 시리즈입니다. 유튜브와 인스타그램에서 공개합니다." data-link="https://www.youtube.com/@13picshow" data-linklabel="유튜브 채널에서 보기">
-          <span class="shot"><img src="img/original-5.jpg" alt="13픽쳐쇼 단편 화면" loading="lazy"><span class="play">VIEW ▶</span></span>
+        <button class="work" type="button" data-key="original" data-yt="yN18m1vBy7o,iDO-h92wHLQ,ciDeglgqtmY,Levjojjj_qU,4PUVWVQdnlQ,t7Mjlm_ucMg" data-n="6" data-client="Camdiment Original" data-title="13픽쳐쇼" data-meta="자체 기획·제작 단편 시리즈 · 유튜브 단편 67만 회 · 인스타그램 릴스 130만 회" data-desc="기획과 각본, 연출, 편집을 모두 내부에서 하는 단편 시리즈입니다. 유튜브와 인스타그램에서 공개합니다." data-link="https://www.youtube.com/@13picshow" data-linklabel="유튜브 채널에서 보기">
+          <span class="shot"><img src="https://i.ytimg.com/vi/yN18m1vBy7o/maxresdefault.jpg" onerror="this.onerror=null;this.src='img/original-5.jpg'" alt="13픽쳐쇼 단편 화면" loading="lazy"><span class="play">VIEW ▶</span></span>
           <span class="meta"><span class="wt">13픽쳐쇼</span><span class="cl">Camdiment Original</span></span>
           <span class="ds">자체 기획·제작 단편 시리즈</span>
         </button>
@@ -610,9 +610,10 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
   var nav = document.getElementById('m-nav');
   var count = document.getElementById('m-count');
   var link = document.getElementById('m-link');
-  var total = 0, idx = 0;
+  var total = 0, idx = 0, play = null;
   var canEmbed = /cmdmt|camdiment|149film/.test(location.hostname);
   function show(i) {
+    if (play) { play(i); return; }
     var g = media.querySelector('.gallery'); if (!g) return;
     idx = (i + total) % total;
     g.scrollTo({ left: g.clientWidth * idx, behavior: 'smooth' });
@@ -626,16 +627,20 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
       document.getElementById('m-meta').textContent = d.meta;
       document.getElementById('m-desc').textContent = d.desc;
       media.textContent = '';
-      if (d.video && canEmbed) {
+      var ids = d.yt ? d.yt.split(',') : (d.video ? [d.video] : []);
+      if (ids.length && canEmbed) {
         var p = document.createElement('div'); p.className = 'player';
         var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + d.video + '?autoplay=1&rel=0';
         f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = d.title;
-        p.appendChild(f); media.appendChild(p); nav.hidden = true;
+        p.appendChild(f); media.appendChild(p);
+        total = ids.length; nav.hidden = total < 2;
+        play = function (i) { idx = (i + total) % total; f.src = 'https://www.youtube-nocookie.com/embed/' + ids[idx] + '?autoplay=1&rel=0'; count.textContent = (idx + 1) + ' / ' + total; };
+        play(0);
       } else {
+        play = null;
         var g = document.createElement('div'); g.className = 'gallery';
-        total = parseInt(d.n, 10);
-        for (var i = 1; i <= total; i++) { var im = document.createElement('img'); im.src = 'img/' + d.key + '-' + i + '.jpg'; im.alt = d.title + ' 화면 ' + i; g.appendChild(im); }
+        total = ids.length || parseInt(d.n, 10);
+        for (var i = 1; i <= total; i++) { var im = document.createElement('img'); im.src = ids.length ? 'https://i.ytimg.com/vi/' + ids[i - 1] + '/hqdefault.jpg' : 'img/' + d.key + '-' + i + '.jpg'; im.alt = d.title + ' 화면 ' + i; g.appendChild(im); }
         media.appendChild(g); nav.hidden = false; idx = 0; count.textContent = '1 / ' + total;
       }
       if (d.link) { link.hidden = false; link.href = d.link; link.textContent = (d.linklabel || '영상 보기') + ' →'; } else { link.hidden = true; }
