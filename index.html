@@ -199,6 +199,8 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
 .m-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 18px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--paper); z-index: 2; }
 .m-close { width: 38px; height: 38px; font-size: 22px; line-height: 1; border: 1px solid var(--ink); } .m-close:hover { background: var(--ink); color: var(--paper); }
 .player { aspect-ratio: 16 / 9; background: #000; } .player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.player.ig { aspect-ratio: auto; height: min(78dvh, 820px); display: flex; justify-content: center; } .player.ig iframe { width: min(100%, 440px); background: #fff; }
+.strip figure[data-ig] { cursor: pointer; position: relative; } .strip figure[data-ig]::after { content: "PLAY ▶"; position: absolute; left: 10px; top: 10px; padding: 6px 10px; background: var(--accent); color: var(--accent-ink); font-family: var(--mono); font-size: 10px; letter-spacing: .08em; }
 .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: #000; }
 .gallery img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; aspect-ratio: 16 / 9; object-fit: cover; }
 .m-nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; }
@@ -407,7 +409,7 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
     <figure><img src="img/lotte-1.jpg" alt="롯데시네마 샤롯데 공간 영상" loading="lazy"><figcaption><b>롯데시네마 SNS</b>샤롯데 공간 소개</figcaption></figure>
     <figure><img src="img/lotte-2.jpg" alt="롯데시네마 굿즈 소개 영상" loading="lazy"><figcaption><b>롯데시네마 SNS</b>굿즈 소개</figcaption></figure>
     <figure><img src="img/lotte-3.jpg" alt="롯데시네마 콜라보 굿즈 영상" loading="lazy"><figcaption><b>롯데시네마 SNS</b>콜라보 굿즈</figcaption></figure>
-    <figure><img src="img/lotte-4.jpg" alt="롯데시네마 팬 이벤트 영상" loading="lazy"><figcaption><b>롯데시네마 SNS</b>팬 이벤트</figcaption></figure>
+    <figure data-ig="DcDhDgMSCOb" data-client="롯데시네마" data-title="롯데시네마 SNS · 팬 이벤트" tabindex="0" role="button"><img src="img/lotte-4.jpg" alt="롯데시네마 팬 이벤트 영상" loading="lazy"><figcaption><b>롯데시네마 SNS</b>팬 이벤트</figcaption></figure>
     <figure><img src="img/lotte-5.jpg" alt="롯데시네마 상영관 이벤트 스케치" loading="lazy"><figcaption><b>롯데시네마 SNS</b>상영관 이벤트 스케치</figcaption></figure>
   </div>
 </section>
@@ -585,6 +587,25 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
       if (d.link) { link.hidden = false; link.href = d.link; link.textContent = (d.linklabel || '영상 보기') + ' →'; } else { link.hidden = true; }
       modal.showModal();
     });
+  });
+  // 숏폼: 인스타그램 원본 게시물을 공식 퍼가기로 재생한다.
+  document.querySelectorAll('.strip figure[data-ig]').forEach(function (fg) {
+    function open() {
+      var d = fg.dataset, url = 'https://www.instagram.com/reel/' + d.ig + '/';
+      document.getElementById('m-client').textContent = d.client;
+      document.getElementById('m-title').textContent = d.title;
+      document.getElementById('m-meta').textContent = '인스타그램 릴스';
+      document.getElementById('m-desc').textContent = '';
+      media.textContent = '';
+      var p = document.createElement('div'); p.className = 'player ig';
+      var f = document.createElement('iframe');
+      f.src = url + 'embed/'; f.allow = 'autoplay; fullscreen; encrypted-media'; f.allowFullscreen = true; f.title = d.title; f.scrolling = 'no';
+      p.appendChild(f); media.appendChild(p); nav.hidden = true;
+      link.hidden = false; link.href = url; link.textContent = '인스타그램에서 보기 →';
+      modal.showModal();
+    }
+    fg.addEventListener('click', open);
+    fg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
   document.getElementById('m-prev').addEventListener('click', function () { show(idx - 1); });
   document.getElementById('m-next').addEventListener('click', function () { show(idx + 1); });
