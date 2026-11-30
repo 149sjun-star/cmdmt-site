@@ -199,8 +199,34 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
 .m-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 18px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--paper); z-index: 2; }
 .m-close { width: 38px; height: 38px; font-size: 22px; line-height: 1; border: 1px solid var(--ink); } .m-close:hover { background: var(--ink); color: var(--paper); }
 .player { aspect-ratio: 16 / 9; background: #000; } .player iframe { width: 100%; height: 100%; border: 0; display: block; }
-.player.ig { aspect-ratio: auto; height: min(78dvh, 820px); display: flex; justify-content: center; } .player.ig iframe { width: min(100%, 440px); background: #fff; }
-.strip figure[data-ig] { cursor: pointer; position: relative; } .strip figure[data-ig]::after { content: "PLAY ▶"; position: absolute; left: 10px; top: 10px; padding: 6px 10px; background: var(--accent); color: var(--accent-ink); font-family: var(--mono); font-size: 10px; letter-spacing: .08em; }
+.reel-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
+.reel-tabs button { padding: 9px 14px; border: 1px solid var(--line-night); color: var(--on-night-soft); font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
+.reel-tabs button i { font-style: normal; opacity: .6; margin-left: 4px; }
+.reel-tabs button:hover { color: var(--on-night); border-color: var(--on-night-soft); }
+.reel-tabs button.on { background: var(--on-night); color: var(--night); border-color: var(--on-night); }
+.reels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.reel { position: relative; display: block; overflow: hidden; background: #000; }
+.reel[hidden] { display: none; }
+.reel img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+.reel span { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 28px 12px 11px; background: linear-gradient(transparent, rgba(0,0,0,.72)); color: #fff; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; opacity: 0; transition: opacity .25s; }
+.reel span i { font-style: normal; opacity: .7; }
+.reel:hover img, .reel:focus-visible img { transform: scale(1.04); }
+.reel:hover span, .reel:focus-visible span { opacity: 1; }
+@media (max-width: 1100px) { .reels { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 600px) { .reels { grid-template-columns: repeat(2, 1fr); gap: 8px; } .reel span { opacity: 1; } }
+#reel { --w: min(380px, calc(100vw - 28px), calc((100dvh - 210px) * .5625)); width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; background: transparent; overflow: hidden; }
+#reel[open] { display: flex; align-items: center; justify-content: center; gap: 22px; }
+#reel::backdrop { background: rgba(11, 11, 12, .92); }
+.r-col { width: var(--w); }
+.r-frame { width: var(--w); height: calc(var(--w) * var(--r, 1.7778) + 102px); overflow: hidden; background: #fff; }
+.r-frame iframe { display: block; width: 100%; height: calc(100% + 400px); border: 0; }
+.r-cap { display: flex; justify-content: space-between; margin: 12px 0 0; color: var(--on-night-soft); font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
+.r-cap b { color: var(--on-night); font-weight: 500; }
+.r-arrow, .r-close { width: 46px; height: 46px; flex: 0 0 46px; border: 1px solid var(--line-night); color: var(--on-night); font-size: 18px; }
+.r-arrow:hover, .r-close:hover { background: var(--on-night); color: var(--night); }
+.r-close { position: absolute; top: 16px; right: 16px; font-size: 24px; }
+@media (max-width: 600px) { #reel { --w: min(calc(100vw - 28px), calc((100dvh - 250px) * .5625)); } #reel[open] { gap: 0; } .r-arrow { position: absolute; bottom: 14px; } #r-prev { left: 14px; } #r-next { right: 14px; } }
+@media (prefers-reduced-motion: reduce) { .reel img, .reel span { transition: none; } }
 .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: #000; }
 .gallery img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; aspect-ratio: 16 / 9; object-fit: cover; }
 .m-nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; }
@@ -398,20 +424,37 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
         <p class="label"><i></i>Social short-form</p>
         <h2 >릴스 · 쇼츠</h2>
       </div>
-      <p class="sub">거리 인터뷰와 이벤트 현장을 세로 화면에 맞춰 찍고 편집합니다.</p>
+      <p class="sub">거리 인터뷰, 이벤트 현장, 브랜드 시리즈를 세로 화면에 맞춰 만듭니다. 누르면 클라이언트 계정의 원본 게시물이 열립니다.</p>
     </div>
-  </div>
-  <div class="strip" tabindex="0" aria-label="숏폼 작업 목록">
-    <figure><img src="img/klook-1.jpg" alt="클룩 긴급연차 거리 인터뷰" loading="lazy"><figcaption><b>클룩 ‘긴급연차’</b>거리 인터뷰</figcaption></figure>
-    <figure><img src="img/klook-2.jpg" alt="클룩 긴급연차 밸런스 게임" loading="lazy"><figcaption><b>클룩 ‘긴급연차’</b>밸런스 게임</figcaption></figure>
-    <figure><img src="img/klook-3.jpg" alt="클룩 긴급연차 강남 이벤트" loading="lazy"><figcaption><b>클룩 ‘긴급연차’</b>강남 이벤트 현장</figcaption></figure>
-    <figure><img src="img/klook-4.jpg" alt="클룩 긴급연차 거리 인터뷰" loading="lazy"><figcaption><b>클룩 ‘긴급연차’</b>거리 인터뷰</figcaption></figure>
-    <figure><img src="img/klook-5.jpg" alt="클룩 긴급연차 밸런스 게임" loading="lazy"><figcaption><b>클룩 ‘긴급연차’</b>밸런스 게임</figcaption></figure>
-    <figure><img src="img/lotte-1.jpg" alt="롯데시네마 샤롯데 공간 영상" loading="lazy"><figcaption><b>롯데시네마 SNS</b>샤롯데 공간 소개</figcaption></figure>
-    <figure><img src="img/lotte-2.jpg" alt="롯데시네마 굿즈 소개 영상" loading="lazy"><figcaption><b>롯데시네마 SNS</b>굿즈 소개</figcaption></figure>
-    <figure><img src="img/lotte-3.jpg" alt="롯데시네마 콜라보 굿즈 영상" loading="lazy"><figcaption><b>롯데시네마 SNS</b>콜라보 굿즈</figcaption></figure>
-    <figure data-ig="DcDhDgMSCOb" data-client="롯데시네마" data-title="롯데시네마 SNS · 팬 이벤트" tabindex="0" role="button"><img src="img/lotte-4.jpg" alt="롯데시네마 팬 이벤트 영상" loading="lazy"><figcaption><b>롯데시네마 SNS</b>팬 이벤트</figcaption></figure>
-    <figure><img src="img/lotte-5.jpg" alt="롯데시네마 상영관 이벤트 스케치" loading="lazy"><figcaption><b>롯데시네마 SNS</b>상영관 이벤트 스케치</figcaption></figure>
+    <div class="reel-tabs" role="group" aria-label="클라이언트별 보기"><button type="button" class="on" data-f="all">전체 <i>26</i></button><button type="button" data-f="lotte">롯데시네마 <i>12</i></button><button type="button" data-f="klook">클룩 <i>6</i></button><button type="button" data-f="anf">ANF <i>4</i></button><button type="button" data-f="anfai">ANF · AI 영상 <i>4</i></button></div>
+    <div class="reels" id="reels">
+      <button class="reel" type="button" data-g="lotte" data-id="DcDhDgMSCOb"><img src="img/reel-lotte-01.jpg" alt="롯데시네마 숏폼 1" loading="lazy" width="410" height="728"><span>롯데시네마<i>01</i></span></button>
+      <button class="reel" type="button" data-g="lotte" data-id="Dbc1vEsyAk2"><img src="img/reel-lotte-02.jpg" alt="롯데시네마 숏폼 2" loading="lazy" width="410" height="728"><span>롯데시네마<i>02</i></span></button>
+      <button class="reel" type="button" data-g="lotte" data-id="DbZnvWZyjaD"><img src="img/reel-lotte-03.jpg" alt="롯데시네마 숏폼 3" loading="lazy" width="410" height="728"><span>롯데시네마<i>03</i></span></button>
+      <button class="reel" type="button" data-g="lotte" data-id="DbQBOYxyvNZ"><img src="img/reel-lotte-04.jpg" alt="롯데시네마 숏폼 4" loading="lazy" width="410" height="728"><span>롯데시네마<i>04</i></span></button>
+      <button class="reel" type="button" data-g="lotte" data-id="Da7a3BJyvuw"><img src="img/reel-lotte-05.jpg" alt="롯데시네마 숏폼 5" loading="lazy" width="410" height="728"><span>롯데시네마<i>05</i></span></button>
+      <button class="reel" type="button" data-g="lotte" data-id="DbFulMuynV4"><img src="img/reel-lotte-06.jpg" alt="롯데시네마 숏폼 6" loading="lazy" width="410" height="728"><span>롯데시네마<i>06</i></span></button>
+      <button class="reel" type="button" data-g="lotte" data-id="Da4JcmrSuT_"><img src="img/reel-lotte-07.jpg" alt="롯데시네마 숏폼 7" loading="lazy" width="410" height="728"><span>롯데시네마<i>07</i></span></button>
+      <button class="reel" type="button" data-g="lotte" data-id="Da4ylFZSs0f"><img src="img/reel-lotte-08.jpg" alt="롯데시네마 숏폼 8" loading="lazy" width="410" height="728"><span>롯데시네마<i>08</i></span></button>
+      <button class="reel" type="button" data-g="lotte" data-id="DZenUesSP3h"><img src="img/reel-lotte-09.jpg" alt="롯데시네마 숏폼 9" loading="lazy" width="410" height="728"><span>롯데시네마<i>09</i></span></button>
+      <button class="reel" type="button" data-g="lotte" data-id="Damw5nny37q"><img src="img/reel-lotte-10.jpg" alt="롯데시네마 숏폼 10" loading="lazy" width="410" height="728"><span>롯데시네마<i>10</i></span></button>
+      <button class="reel" type="button" data-g="lotte" data-id="DaWnpI1SXTG"><img src="img/reel-lotte-11.jpg" alt="롯데시네마 숏폼 11" loading="lazy" width="410" height="728"><span>롯데시네마<i>11</i></span></button>
+      <button class="reel" type="button" data-g="lotte" data-id="p:DaUTPOdgX44"><img src="img/reel-lotte-12.jpg" alt="롯데시네마 숏폼 12" loading="lazy" width="410" height="728"><span>롯데시네마<i>12</i></span></button>
+      <button class="reel" type="button" data-g="klook" data-id="DeL8-Qfp4F1"><img src="img/reel-klook-01.jpg" alt="클룩 숏폼 1" loading="lazy" width="410" height="728"><span>클룩<i>01</i></span></button>
+      <button class="reel" type="button" data-g="klook" data-id="DeL4XtTJRKs"><img src="img/reel-klook-02.jpg" alt="클룩 숏폼 2" loading="lazy" width="410" height="728"><span>클룩<i>02</i></span></button>
+      <button class="reel" type="button" data-g="klook" data-id="Dd54HQ3R0kM"><img src="img/reel-klook-03.jpg" alt="클룩 숏폼 3" loading="lazy" width="410" height="728"><span>클룩<i>03</i></span></button>
+      <button class="reel" type="button" data-g="klook" data-id="Dd0tF8mxA_V"><img src="img/reel-klook-04.jpg" alt="클룩 숏폼 4" loading="lazy" width="410" height="728"><span>클룩<i>04</i></span></button>
+      <button class="reel" type="button" data-g="klook" data-id="DSmaOMKkSvo"><img src="img/reel-klook-05.jpg" alt="클룩 숏폼 5" loading="lazy" width="410" height="728"><span>클룩<i>05</i></span></button>
+      <button class="reel" type="button" data-g="klook" data-id="DDgNK8mBTuH"><img src="img/reel-klook-06.jpg" alt="클룩 숏폼 6" loading="lazy" width="410" height="728"><span>클룩<i>06</i></span></button>
+      <button class="reel" type="button" data-g="anf" data-id="DTKII0HDyxY"><img src="img/reel-anf-01.jpg" alt="ANF 숏폼 1" loading="lazy" width="410" height="728"><span>ANF<i>01</i></span></button>
+      <button class="reel" type="button" data-g="anf" data-id="DTPX8EdD6Pg"><img src="img/reel-anf-02.jpg" alt="ANF 숏폼 2" loading="lazy" width="410" height="728"><span>ANF<i>02</i></span></button>
+      <button class="reel" type="button" data-g="anf" data-id="DUSXCirD3NO"><img src="img/reel-anf-03.jpg" alt="ANF 숏폼 3" loading="lazy" width="410" height="728"><span>ANF<i>03</i></span></button>
+      <button class="reel" type="button" data-g="anf" data-id="DUXxayTj7jp"><img src="img/reel-anf-04.jpg" alt="ANF 숏폼 4" loading="lazy" width="410" height="728"><span>ANF<i>04</i></span></button>
+      <button class="reel" type="button" data-g="anfai" data-id="DNhsnSlx55n"><img src="img/reel-anfai-01.jpg" alt="ANF · AI 영상 숏폼 1" loading="lazy" width="410" height="728"><span>ANF · AI 영상<i>01</i></span></button>
+      <button class="reel" type="button" data-g="anfai" data-id="DNhtCBwRiQ8"><img src="img/reel-anfai-02.jpg" alt="ANF · AI 영상 숏폼 2" loading="lazy" width="410" height="728"><span>ANF · AI 영상<i>02</i></span></button>
+      <button class="reel" type="button" data-g="anfai" data-id="DOHyAsckaNe"><img src="img/reel-anfai-03.jpg" alt="ANF · AI 영상 숏폼 3" loading="lazy" width="410" height="728"><span>ANF · AI 영상<i>03</i></span></button>
+      <button class="reel" type="button" data-g="anfai" data-id="DOZ7Y4Zjwx3"><img src="img/reel-anfai-04.jpg" alt="ANF · AI 영상 숏폼 4" loading="lazy" width="410" height="728"><span>ANF · AI 영상<i>04</i></span></button>
+    </div>
   </div>
 </section>
 
@@ -480,6 +523,16 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
 </footer>
 
 
+
+<dialog id="reel" aria-label="숏폼 보기">
+  <button class="r-close" type="button" id="r-close" aria-label="닫기">×</button>
+  <button class="r-arrow" type="button" id="r-prev" aria-label="이전">←</button>
+  <div class="r-col">
+    <div class="r-frame" id="r-frame"></div>
+    <p class="r-cap"><b id="r-name"></b><span id="r-count"></span></p>
+  </div>
+  <button class="r-arrow" type="button" id="r-next" aria-label="다음">→</button>
+</dialog>
 
 <dialog id="modal" aria-labelledby="m-title">
   <div class="m-top">
@@ -589,25 +642,40 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
       modal.showModal();
     });
   });
-  // 숏폼: 인스타그램 원본 게시물을 공식 퍼가기로 재생한다.
-  document.querySelectorAll('.strip figure[data-ig]').forEach(function (fg) {
-    function open() {
-      var d = fg.dataset, url = 'https://www.instagram.com/reel/' + d.ig + '/';
-      document.getElementById('m-client').textContent = d.client;
-      document.getElementById('m-title').textContent = d.title;
-      document.getElementById('m-meta').textContent = '인스타그램 릴스';
-      document.getElementById('m-desc').textContent = '';
-      media.textContent = '';
-      var p = document.createElement('div'); p.className = 'player ig';
-      var f = document.createElement('iframe');
-      f.src = url + 'embed/'; f.allow = 'autoplay; fullscreen; encrypted-media'; f.allowFullscreen = true; f.title = d.title; f.scrolling = 'no';
-      p.appendChild(f); media.appendChild(p); nav.hidden = true;
-      link.hidden = false; link.href = url; link.textContent = '인스타그램에서 보기 →';
-      modal.showModal();
-    }
-    fg.addEventListener('click', open);
-    fg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  // 숏폼: 클라이언트별로 걸러 보고, 누르면 인스타그램 원본 게시물을 공식 퍼가기로 연다.
+  var rd = document.getElementById('reel'), rf = document.getElementById('r-frame');
+  var reels = [].slice.call(document.querySelectorAll('.reel')), rlist = [], ri = 0;
+  var rnames = {"lotte": "롯데시네마", "klook": "클룩", "anf": "ANF", "anfai": "ANF · AI 영상"};
+  function rshow(i) {
+    ri = (i + rlist.length) % rlist.length;
+    var b = rlist[ri], id = b.dataset.id, post = id.indexOf('p:') === 0;
+    rf.style.setProperty('--r', post ? 1.25 : 1.7778);
+    rf.textContent = '';
+    var f = document.createElement('iframe');
+    f.src = 'https://www.instagram.com/' + (post ? 'p/' + id.slice(2) : 'reel/' + id) + '/embed/';
+    f.allow = 'autoplay; fullscreen; encrypted-media'; f.allowFullscreen = true; f.scrolling = 'no'; f.title = b.querySelector('img').alt;
+    rf.appendChild(f);
+    document.getElementById('r-name').textContent = rnames[b.dataset.g];
+    document.getElementById('r-count').textContent = (ri + 1) + ' / ' + rlist.length;
+  }
+  reels.forEach(function (b) {
+    b.addEventListener('click', function () {
+      rlist = reels.filter(function (x) { return !x.hidden && x.dataset.g === b.dataset.g; });
+      rd.showModal(); rshow(rlist.indexOf(b));
+    });
   });
+  document.querySelectorAll('.reel-tabs button').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.reel-tabs button').forEach(function (x) { x.classList.toggle('on', x === t); });
+      reels.forEach(function (b) { b.hidden = t.dataset.f !== 'all' && b.dataset.g !== t.dataset.f; });
+    });
+  });
+  document.getElementById('r-prev').addEventListener('click', function () { rshow(ri - 1); });
+  document.getElementById('r-next').addEventListener('click', function () { rshow(ri + 1); });
+  document.getElementById('r-close').addEventListener('click', function () { rd.close(); });
+  rd.addEventListener('click', function (e) { if (e.target === rd) rd.close(); });
+  rd.addEventListener('close', function () { rf.textContent = ''; });
+  rd.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') rshow(ri - 1); if (e.key === 'ArrowRight') rshow(ri + 1); });
   document.getElementById('m-prev').addEventListener('click', function () { show(idx - 1); });
   document.getElementById('m-next').addEventListener('click', function () { show(idx + 1); });
   document.getElementById('m-close').addEventListener('click', function () { modal.close(); });
