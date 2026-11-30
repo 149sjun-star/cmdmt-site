@@ -94,7 +94,7 @@ mark { background: none; color: inherit; }
 .hero .row { margin-top: clamp(18px, 3vh, 34px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; }
 .hero .lead { max-width: 27em; font-size: clamp(15px, 1.5vw, 19px); color: var(--ink-soft); }
 .hero .cta { display: flex; flex-wrap: wrap; gap: 10px; }
-.reel { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); overflow: hidden; background: var(--night);
+.reel { position: absolute; left: 50%; bottom: calc(max(0px, (var(--vh) * 100 - 860px) / 2) * var(--p, 0)); transform: translateX(-50%); overflow: hidden; background: var(--night); max-width: 1680px; max-height: 860px;
   width: calc((100% - var(--gutter) * 2) * (1 - var(--p, 0)) + 100% * var(--p, 0));
   height: calc(var(--vh) * 31 + var(--vh) * 69 * var(--p, 0)); }
 .reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: fade 20s infinite; }
@@ -263,7 +263,7 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
 .m-nav button { padding: 6px 12px; border: 1px solid var(--ink); } .m-nav button:hover { background: var(--ink); color: var(--paper); }
 .m-body { padding: 24px 18px 30px; display: grid; gap: 10px; }
 .m-body h3 { font-size: clamp(24px, 3.2vw, 38px); font-weight: 900; line-height: 1.25; letter-spacing: -.02em; }
-.m-body .mm { color: var(--ink-soft); font-size: 14px; } .m-body .md { max-width: 44em; margin-top: 4px; }
+.m-body .mm { color: var(--ink-soft); font-size: 14px; } .m-body .md { max-width: 44em; margin-top: 4px; white-space: pre-line; }
 .m-body .btn { justify-self: start; margin-top: 12px; }
 
 @media (max-width: 900px) {
@@ -337,7 +337,7 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
   <div class="wrap">
     <p class="label"><i></i>Branded Short Drama</p>
     <h1>브랜디드<br><mark>숏드라마</mark> 제작</h1>
-    <p class="lead">광고는 넘겨도 이야기는 끝까지 봅니다. 캠디먼트 스튜디오는 브랜드가 이야기의 열쇠가 되는 숏드라마와 단편을 기획부터 편집까지 만듭니다.</p>
+    <p class="lead">광고는 넘겨도 이야기는 끝까지 봅니다<br>캠디먼트 스튜디오는 브랜드가 이야기의 열쇠가 되는 숏드라마와 단편을 기획부터 편집까지 만듭니다</p>
     <div class="cta"><a class="btn fill" href="/#contact">프로젝트 문의 <span class="ar">→</span></a><a class="btn" href="/#works">작업 보기 <span class="ar">→</span></a></div>
   </div>
 </section>
@@ -360,7 +360,7 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
         <p class="label"><i></i>Proof · 13픽쳐쇼</p>
         <h2>직접 쓰고 찍은<br>이야기로 증명합니다</h2>
       </div>
-      <p class="sub">자체 채널 13픽쳐쇼에서 기획, 각본, 연출, 촬영, 편집을 모두 직접 합니다. 광고비 없이 이야기만으로 사람을 모았습니다.</p>
+      <p class="sub">자체 채널 13픽쳐쇼에서 기획, 각본, 연출, 촬영, 편집을 모두 직접 합니다<br>광고비 없이 이야기만으로 사람을 모았습니다</p>
     </div>
     <div class="nums night" style="padding:clamp(30px,4vw,56px) clamp(20px,3vw,40px)">
       <div class="g three" style="margin-top:0">
@@ -385,9 +385,9 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
   <div class="wrap">
     <div class="head"><div><p class="label"><i></i>Formats</p><h2>이렇게 만듭니다</h2></div></div>
     <div class="fmt">
-      <div><p class="k">01 · 릴스 · 쇼츠</p><h3>시리즈형 숏드라마</h3><p>1~2분짜리 이야기를 여러 편으로 나눠 공개합니다. 다음 편이 궁금해지는 지점에서 끊습니다.</p></div>
-      <div><p class="k">02 · 유튜브</p><h3>브랜디드 단편</h3><p>10~20분 단편 안에서 제품이 사건을 열거나 푸는 장면이 됩니다.</p></div>
-      <div><p class="k">03 · 함께 제작</p><h3>본편과 숏폼</h3><p>단편 한 편을 찍고, 같은 촬영본으로 숏폼 클립까지 만듭니다.</p></div>
+      <div><p class="k">01 · 릴스 · 쇼츠</p><h3>시리즈형 숏드라마</h3><p>1~2분짜리 이야기를 여러 편으로 나눠 공개합니다<br>다음 편이 궁금해지는 지점에서 끊습니다</p></div>
+      <div><p class="k">02 · 유튜브</p><h3>브랜디드 단편</h3><p>10~20분 단편 안에서 제품이 사건을 열거나 푸는 장면이 됩니다</p></div>
+      <div><p class="k">03 · 함께 제작</p><h3>본편과 숏폼</h3><p>단편 한 편을 찍고, 같은 촬영본으로 숏폼 클립까지 만듭니다</p></div>
     </div>
   </div>
 </section>
@@ -396,10 +396,10 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
   <div class="wrap">
     <div class="head"><div><p class="label"><i></i>Process</p><h2>진행 방식</h2></div></div>
     <ol class="steps">
-      <li><p class="n">01</p><h3>듣기</h3><p>제품과 고객, 영상을 공개할 채널을 먼저 듣습니다.</p></li>
-      <li><p class="n">02</p><h3>컨셉 한 줄</h3><p>브랜드가 이야기의 열쇠가 되는 한 줄을 찾아 제안합니다.</p></li>
-      <li><p class="n">03</p><h3>각본</h3><p>설명하지 않고 보여주는 장면으로 씁니다.</p></li>
-      <li><p class="n">04</p><h3>촬영 · 편집</h3><p>연출부터 색보정, 사운드까지 마쳐 납품합니다.</p></li>
+      <li><p class="n">01</p><h3>듣기</h3><p>제품과 고객, 영상을 공개할 채널을 먼저 듣습니다</p></li>
+      <li><p class="n">02</p><h3>컨셉 한 줄</h3><p>브랜드가 이야기의 열쇠가 되는 한 줄을 찾아 제안합니다</p></li>
+      <li><p class="n">03</p><h3>각본</h3><p>설명하지 않고 보여주는 장면으로 씁니다</p></li>
+      <li><p class="n">04</p><h3>촬영 · 편집</h3><p>연출부터 색보정, 사운드까지 마쳐 납품합니다</p></li>
     </ol>
     <p class="area">서울 · 경기 기본 / 그 외 지역은 출장 촬영</p>
   </div>
@@ -409,8 +409,8 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
   <div class="wrap">
     <div class="head"><div><p class="label"><i></i>Case · 다른 브랜드의 사례</p><h2>브랜드는 이야기의<br>열쇠가 됩니다</h2></div></div>
     <div class="cases">
-      <div><p class="k">BMW · 2001–2002</p><h3>The Hire</h3><p>BMW를 모는 운전사가 주인공인 온라인 단편 8편. 1억 회 넘게 재생됐고, 칸 라이언즈는 이 작품을 계기로 티타늄 부문을 만들었습니다.</p></div>
-      <div><p class="k">Crocs · 2026</p><h3>Charmed to Meet You</h3><p>숏드라마 앱 ReelShort에 공개. 크록스에 다는 지비츠 참이 이야기의 중심 장치이고, 1,000만 회 가까이 재생돼 후속편이 나왔습니다.</p></div>
+      <div><p class="k">BMW · 2001–2002</p><h3>The Hire</h3><p>BMW를 모는 운전사가 주인공인 온라인 단편 8편<br>1억 회 넘게 재생됐고, 칸 라이언즈는 이 작품을 계기로 티타늄 부문을 만들었습니다</p></div>
+      <div><p class="k">Crocs · 2026</p><h3>Charmed to Meet You</h3><p>숏드라마 앱 ReelShort에 공개<br>크록스에 다는 지비츠 참이 이야기의 중심 장치이고, 1,000만 회 가까이 재생돼 후속편이 나왔습니다</p></div>
     </div>
     <p class="src">출처: <a href="https://press.bmwgroup.com/usa/article/detail/T0263898EN_US/bmw-of-north-america-announces-the-return-of-bmw-films-with-the-escape" rel="noopener">BMW 그룹 보도자료(2016)</a> · <a href="https://www.marketingdive.com/trendline/top-five-stories-marketing-dive/371/" rel="noopener">Marketing Dive(2026)</a></p>
   </div>
@@ -420,7 +420,7 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
   <div class="wrap">
     <p class="label"><i></i>Contact</p>
     <h2>다음 이야기를<br>함께 만들어요</h2>
-    <p class="lead2">제품과 고객 이야기를 먼저 들려주세요. 컨셉 한 줄은 거기서 시작합니다.</p>
+    <p class="lead2">제품과 고객 이야기를 먼저 들려주세요<br>컨셉 한 줄은 거기서 시작합니다</p>
     <a class="btn" href="/#contact">연락처 보기 <span class="ar">→</span></a>
   </div>
 </section>
