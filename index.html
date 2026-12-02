@@ -675,7 +675,18 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
             <option>3,000만 원 이상</option>
           </select></label>
         </div>
-        <label><span>희망 일정<span class="opt">선택</span></span><input name="when" placeholder="예) 3월 중 공개"></label>
+        <div class="row2">
+          <label><span>희망 일정<span class="opt">선택</span></span><input name="when" placeholder="예) 3월 중 공개"></label>
+          <label><span>어떻게 알게 되셨나요<span class="opt">선택</span></span><select name="source">
+            <option value="">선택해 주세요</option>
+            <option>인스타그램</option>
+            <option>유튜브</option>
+            <option>검색 (구글 · 네이버 등)</option>
+            <option>커뮤니티 · 칼럼 글</option>
+            <option>지인 소개 · 기존 거래</option>
+            <option>기타</option>
+          </select></label>
+        </div>
         <label>내용<textarea name="message" required placeholder="제품과 고객, 영상으로 하고 싶은 이야기를 편하게 적어 주세요&#10;참고 영상 링크도 좋습니다"></textarea></label>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="agree"><input type="checkbox" name="agree" required> <span>개인정보 수집·이용에 동의합니다 <a href="/privacy/">처리방침 보기</a></span></label>
@@ -890,7 +901,7 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
 // 문의 양식: Google 설문지로 전송
 (function () {
   var f = document.getElementById('ask'); if (!f) return;
-  var GF = { action: 'https://docs.google.com/forms/d/e/1FAIpQLScknIMHXXbi9NIgCyypMZID3nhdz8l4n_hN0kDUsbA_-lo3WA/formResponse', map: { company: 'entry.899515312', name: 'entry.789782691', email: 'entry.370734278', phone: 'entry.63910434', kind: 'entry.1615757562', budget: 'entry.405451735', when: 'entry.196404917', message: 'entry.324121692', agree: 'entry.1555752353' } };
+  var GF = { action: 'https://docs.google.com/forms/d/e/1FAIpQLScknIMHXXbi9NIgCyypMZID3nhdz8l4n_hN0kDUsbA_-lo3WA/formResponse', map: { company: 'entry.899515312', name: 'entry.789782691', email: 'entry.370734278', phone: 'entry.63910434', kind: 'entry.1615757562', budget: 'entry.405451735', when: 'entry.196404917', source: 'entry.2012084949', message: 'entry.324121692', agree: 'entry.1555752353' } };
   var msg = f.querySelector('.msg'), btn = f.querySelector('button[type=submit]');
   f.addEventListener('submit', function (e) {
     e.preventDefault();
