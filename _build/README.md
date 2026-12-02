@@ -24,5 +24,6 @@ GitHub Pages로 그대로 서비스되는 정적 사이트다. index.html은 직
 
 ## 분석·문의
 - Google 애널리틱스 G-BYBW2C9RHL (모든 페이지 head)
+- Microsoft Clarity zmqsk7pjja (모든 페이지 head, GA 바로 아래). 문의 양식에는 data-clarity-mask="true"로 기록 가림
 - 문의 양식 → Google 설문지 'cmdmt.com 프로젝트 문의' → 응답 시트 1RZHiAzGJNY1iFRY4t0kM1wLqlNX8a-9yOy3avo4snsg
 - 개인정보 처리방침을 바꾸는 수집 항목·도구 변경은 /privacy/ 를 먼저 고친다

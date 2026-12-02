@@ -100,6 +100,13 @@ def page(path, title, desc, body, ld=None, noindex=False):
   gtag('js', new Date());
   gtag('config', 'G-BYBW2C9RHL');
 </script>
+<script>
+  (function(c,l,a,r,i,t,y){{
+    c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  }})(window, document, "clarity", "script", "zmqsk7pjja");
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -332,7 +339,7 @@ bp = """<section class="pg-hero">
       <h2>5. 제3자 제공</h2>
       <p>정보주체의 개인정보를 제3자에게 제공하지 않습니다. 법령에 특별한 규정이 있는 경우는 예외로 합니다.</p>
       <h2>6. 국외 이전</h2>
-      <p>스튜디오는 Google의 서비스를 이용해 개인정보를 보관하고 방문 통계를 냅니다. 정보주체와의 계약 체결과 이행을 위해 필요한 보관으로서, 「개인정보 보호법」 제28조의8 제1항 제3호에 따라 아래 사항을 공개합니다.</p>
+      <p>스튜디오는 Google의 서비스를 이용해 개인정보를 보관하고 방문 통계를 내며, Microsoft의 서비스를 이용해 사이트 이용 행태를 분석합니다. 정보주체와의 계약 체결과 이행을 위해 필요한 보관으로서, 「개인정보 보호법」 제28조의8 제1항 제3호에 따라 아래 사항을 공개합니다.</p>
       <table>
         <tr><th>이전받는 자</th><td>Google LLC (문의: <a href="https://policies.google.com/privacy?hl=ko" rel="noopener">Google 개인정보처리방침</a>의 문의 창구)</td></tr>
         <tr><th>이전 국가</th><td>미국</td></tr>
@@ -341,6 +348,14 @@ bp = """<section class="pg-hero">
         <tr><th>이용 목적과 기간</th><td>문의 내용 저장: 3번의 보유 기간과 같음<br>방문 통계: Google 애널리틱스 데이터 보관 기간 설정에 따름</td></tr>
         <tr><th>거부 방법</th><td>문의 양식 대신 전화로 문의할 수 있습니다. 방문 분석은 9번의 방법으로 거부할 수 있습니다. 거부해도 문의와 상담에는 불이익이 없습니다.</td></tr>
       </table>
+      <table>
+        <tr><th>이전받는 자</th><td>Microsoft Corporation (문의: <a href="https://privacy.microsoft.com/ko-kr/privacystatement" rel="noopener">Microsoft 개인정보처리방침</a>의 문의 창구)</td></tr>
+        <tr><th>이전 국가</th><td>미국</td></tr>
+        <tr><th>이전 항목</th><td>9번의 이용 행태 정보(Microsoft Clarity)</td></tr>
+        <tr><th>시기와 방법</th><td>사이트를 방문할 때 정보통신망으로 전송</td></tr>
+        <tr><th>이용 목적과 기간</th><td>사이트 이용 개선을 위한 방문 행태 분석<br>화면 재생 기록은 30일, 히트맵 같은 집계 정보는 13개월 동안 보관된 뒤 삭제됩니다</td></tr>
+        <tr><th>거부 방법</th><td>9번의 방법으로 거부할 수 있습니다. 거부해도 사이트 이용과 문의에는 불이익이 없습니다.</td></tr>
+      </table>
       <h2>7. 정보주체의 권리와 행사 방법</h2>
       <p>정보주체는 언제든지 자신의 개인정보 열람, 정정, 삭제, 처리정지를 요구할 수 있습니다. 아래 개인정보 보호책임자에게 메일이나 전화로 요청하면 지체 없이 조치합니다.</p>
       <h2>8. 안전성 확보 조치</h2>
@@ -348,6 +363,8 @@ bp = """<section class="pg-hero">
       <h2>9. 자동으로 수집되는 정보와 거부 방법</h2>
       <p>스튜디오는 방문 통계를 위해 Google 애널리틱스를 씁니다. 이 도구는 쿠키를 이용해 방문한 페이지, 유입 경로, 기기와 브라우저 종류, 대략적인 지역, 문의 양식 제출과 연락처 클릭 같은 이용 기록을 수집합니다. 이름이나 연락처처럼 개인을 직접 알아볼 수 있는 정보는 여기에 보내지 않습니다.</p>
       <p>원하지 않으면 브라우저 설정에서 쿠키를 차단하거나, Google이 제공하는 <a href="https://tools.google.com/dlpage/gaoptout?hl=ko" rel="noopener">애널리틱스 차단 부가기능</a>을 설치해 수집을 거부할 수 있습니다. 쿠키를 차단해도 사이트를 보거나 문의하는 데에는 지장이 없습니다.</p>
+      <p>사이트를 더 쓰기 쉽게 고치기 위해 Microsoft Clarity도 씁니다. 이 도구는 쿠키를 이용해 방문한 페이지, 클릭, 스크롤, 마우스 움직임, 기기와 브라우저 종류 같은 이용 행태를 기록하고 화면 재생과 히트맵으로 보여 줍니다. 입력란에 적은 내용은 기록하지 않으며, 스튜디오는 문의 양식 영역 전체를 기록에서 가리도록 설정했습니다.</p>
+      <p>Clarity 수집을 원하지 않으면 브라우저 설정에서 쿠키를 차단하거나, 브라우저의 추적 방지 기능이나 추적 차단 확장 프로그램으로 clarity.ms 연결을 막을 수 있습니다.</p>
       <p>이 밖에 사이트를 호스팅하는 GitHub와 글꼴을 제공하는 Google이 접속 과정에서 IP 주소 같은 기술 정보를 처리할 수 있습니다.</p>
       <h2>10. 개인정보 보호책임자</h2>
       <table>
@@ -364,7 +381,7 @@ bp = """<section class="pg-hero">
         <li>경찰청 (국번 없이) 182 · <a href="https://ecrm.police.go.kr" rel="noopener">ecrm.police.go.kr</a></li>
       </ul>
       <h2>12. 처리방침의 변경</h2>
-      <p>이 처리방침은 2026년 12월 2일부터 적용됩니다. 같은 날 방문 분석 도구(Google 애널리틱스) 사용 내용을 추가했습니다. 내용이 바뀌면 이 페이지에 시행일과 함께 알립니다.</p>
+      <p>이 처리방침은 2026년 12월 2일부터 적용됩니다. 같은 날 방문 분석 도구(Google 애널리틱스, Microsoft Clarity) 사용 내용을 추가했습니다. 내용이 바뀌면 이 페이지에 시행일과 함께 알립니다.</p>
     </div>
   </div>
 </section>"""
