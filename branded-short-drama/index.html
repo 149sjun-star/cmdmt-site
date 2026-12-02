@@ -184,7 +184,7 @@ mark { background: none; color: inherit; }
 .contact { background: var(--accent); color: var(--accent-ink); padding: clamp(80px, 10vw, 150px) 0; }
 .contact .label { color: inherit; opacity: .8; } .contact .label i { background: currentColor; box-shadow: none; }
 .contact h2 { margin-top: 18px; font-weight: 900; font-size: clamp(40px, 8vw, 128px); line-height: 1.02; letter-spacing: -.04em; }
-.contact .two { margin-top: clamp(36px, 5vw, 70px); max-width: 760px; }
+.contact .two { margin-top: clamp(36px, 5vw, 70px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 90px); align-items: start; }
 .info { margin: 0; }
 .info div { display: grid; grid-template-columns: 96px 1fr; padding: 15px 0; border-top: 1px solid currentColor; }
 .info dt { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; padding-top: 5px; opacity: .75; }
@@ -197,13 +197,21 @@ input, select, textarea { font: inherit; color: var(--ink); background: #FFFFFF;
 textarea { min-height: 130px; resize: vertical; }
 form .btn { justify-self: start; background: var(--ink); color: var(--paper); border-color: var(--ink); }
 form .btn:hover { background: var(--paper); color: var(--ink); }
-#formMsg { font-size: 14px; font-weight: 700; min-height: 1.6em; }
+form .btn[disabled] { opacity: .6; pointer-events: none; }
+.ask label .opt { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; opacity: .7; margin-left: 4px; }
+.ask :focus-visible { outline-color: var(--accent-ink); }
+.ask .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ask .agree { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; cursor: pointer; }
+.ask .agree input { width: 18px; height: 18px; padding: 0; margin: 3px 0 0; flex: none; accent-color: var(--ink); }
+.ask .agree a, .ask .msg a { text-decoration: underline; text-underline-offset: 3px; }
+.ask .pnote { font-size: 12px; line-height: 1.7; opacity: .8; }
+.ask .msg { font-size: 15px; font-weight: 700; min-height: 1.6em; }
 
 footer { background: var(--night); color: var(--on-night-soft); padding: clamp(40px, 5vw, 70px) 0 34px; overflow: hidden; }
 footer .giant { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: clamp(64px, 19.5vw, 320px); line-height: .82; letter-spacing: -.03em; color: var(--on-night); white-space: nowrap; }
 footer .fine { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 30px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
 footer a:hover { color: var(--on-night); }
-footer .links { display: flex; gap: 22px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 
 /* modal */
 dialog { border: 0; padding: 0; background: var(--paper); color: var(--ink); width: min(1100px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow: auto; }
@@ -313,6 +321,12 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
 .cases .k { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--on-night-soft); }
 .cases h3 { margin-top: 8px; font-size: clamp(22px, 2.4vw, 32px); font-weight: 900; letter-spacing: -.02em; }
 .cases p { margin-top: 10px; color: var(--on-night-soft); font-size: 15px; max-width: 34em; }
+.reads { border-top: 1px solid var(--ink); }
+.reads a { display: grid; grid-template-columns: 160px 1fr auto; gap: 20px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.reads .k { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--ink-mute); }
+.reads b { font-size: clamp(19px, 2vw, 26px); font-weight: 900; letter-spacing: -.02em; }
+.reads .ar { font-family: var(--display); transition: transform .2s; } .reads a:hover .ar { transform: translateX(4px); } .reads a:hover b { color: var(--accent); }
+@media (max-width: 600px) { .reads a { grid-template-columns: 1fr auto; } .reads .k { grid-column: 1 / -1; } }
 .contact .lead2 { margin-top: 22px; max-width: 30em; font-size: clamp(16px, 1.6vw, 20px); opacity: .9; }
 .contact .btn { margin-top: 34px; border-color: currentColor; } .contact .btn:hover { background: var(--accent-ink); color: var(--accent); }
 @media (max-width: 900px) { .proof { grid-template-columns: repeat(3, 1fr); } .fmt { grid-template-columns: 1fr; } .fmt div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 22px; } .cases { grid-template-columns: 1fr; } .nums .g.three { grid-template-columns: 1fr; } .nums .g.three .num + .num { padding-left: 0; border-left: 0; margin-top: 26px; } }
@@ -416,12 +430,22 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
   </div>
 </section>
 
+<section class="sec" id="guide">
+  <div class="wrap">
+    <div class="head"><div><p class="label"><i></i>Guide · 제작 가이드</p><h2>의뢰 전에<br>읽어 보세요</h2></div></div>
+    <div class="reads">
+      <a href="/notes/short-drama-episodes/"><span class="k">편수 · 길이</span><b>브랜드 숏드라마, 몇 편·몇 분으로 만들까</b><span class="ar">→</span></a>
+      <a href="/notes/short-drama-budget/"><span class="k">예산</span><b>브랜드 숏드라마 제작비는 무엇으로 정해질까</b><span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="contact">
   <div class="wrap">
     <p class="label"><i></i>Contact</p>
     <h2>다음 이야기를<br>함께 만들어요</h2>
     <p class="lead2">제품과 고객 이야기를 먼저 들려주세요<br>컨셉 한 줄은 거기서 시작합니다</p>
-    <a class="btn" href="/#contact">연락처 보기 <span class="ar">→</span></a>
+    <a class="btn" href="/#contact">문의 남기기 <span class="ar">→</span></a>
   </div>
 </section>
 </main>
@@ -433,6 +457,8 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
       <div class="links">
         <a href="https://www.youtube.com/@13picshow">YouTube</a>
         <a href="https://www.instagram.com/13pictureshow/">Instagram</a>
+        <a href="/notes/">제작 가이드</a>
+        <a href="/privacy/">개인정보 처리방침</a>
         <a href="/">홈으로</a>
       </div>
     </div>
