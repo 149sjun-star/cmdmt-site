@@ -21,6 +21,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "캠디먼트 스튜디오", "alternateName": ["CMDMT", "Camdiment Studio"], "url": "https://cmdmt.com/", "logo": "https://cmdmt.com/img/icon-512.png", "image": "https://cmdmt.com/img/og.jpg", "description": "캠디먼트 스튜디오는 이야기를 만드는 영상 프로덕션입니다. 자체 단편 채널 13픽쳐쇼를 운영하며 브랜드 단편·숏드라마, 유튜브 채널, 숏폼, 광고·필름을 만듭니다.", "foundingDate": "2020", "areaServed": "KR", "knowsAbout": ["브랜디드 숏드라마", "브랜드 단편", "유튜브 채널 제작", "숏폼 영상", "광고 영상", "뮤직비디오"], "sameAs": ["https://www.youtube.com/@13picshow", "https://www.instagram.com/13pictureshow/"]}</script>
 <meta name="description" content="캠디먼트 스튜디오는 이야기를 만드는 영상 프로덕션입니다. 자체 단편 채널 13픽쳐쇼를 운영하며 브랜드 단편·숏드라마, 유튜브 채널, 숏폼, 광고·필름을 만듭니다.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BYBW2C9RHL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BYBW2C9RHL');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -894,6 +901,12 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
     }).then(function () { btn.disabled = false; });
   });
 })();
+
+// 메일·전화 클릭 집계
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="mailto:"], a[href^="tel:"]');
+  if (a && window.gtag) gtag('event', 'contact_click', { method: a.getAttribute('href').indexOf('tel:') === 0 ? 'phone' : 'email' });
+});
 </script>
 </body>
 </html>
