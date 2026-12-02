@@ -212,6 +212,8 @@ form .btn[disabled] { opacity: .6; pointer-events: none; }
 
 footer { background: var(--night); color: var(--on-night-soft); padding: clamp(40px, 5vw, 70px) 0 34px; overflow: hidden; }
 footer .giant { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: clamp(64px, 19.5vw, 320px); line-height: .82; letter-spacing: -.03em; color: var(--on-night); white-space: nowrap; }
+footer .wrap { container-type: inline-size; }
+@supports (font-size: 1cqw) { footer .giant { font-size: 20cqw; text-align: center; } }
 footer .fine { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 30px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
 footer a:hover { color: var(--on-night); }
 footer .links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
