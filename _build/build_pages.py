@@ -127,9 +127,9 @@ def page(path, title, desc, body, ld=None, noindex=False):
     print(path, len(html))
 
 
-def article_ld(path, headline, desc):
+def article_ld(path, headline, desc, date="2026-12-02"):
     return {"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": desc,
-            "datePublished": "2026-12-02", "dateModified": "2026-12-02", "inLanguage": "ko",
+            "datePublished": date, "dateModified": date, "inLanguage": "ko",
             "mainEntityOfPage": "https://cmdmt.com" + path, "image": "https://cmdmt.com/img/og.jpg",
             "author": {"@type": "Organization", "name": "캠디먼트 스튜디오", "url": "https://cmdmt.com/"},
             "publisher": {"@type": "Organization", "name": "캠디먼트 스튜디오", "logo": {"@type": "ImageObject", "url": "https://cmdmt.com/img/icon-512.png"}}}
@@ -295,6 +295,62 @@ b3 = f"""<section class="pg-hero">
   </div>
 </section>"""
 page(p3, f'{h3} | 캠디먼트 스튜디오 CMDMT', d3, b3, article_ld(p3, h3, d3))
+
+# ---------- 4. 브리프 ----------
+p4 = '/notes/video-production-brief/'
+h4 = '브랜드 영상 제작 의뢰, 브리프에는 무엇을 적을까'
+d4 = '브랜드 숏드라마나 브랜드 필름을 의뢰하기 전에 쓰는 브리프에 꼭 들어가야 할 항목과 흔히 놓치는 점을 여러 제작 가이드를 바탕으로 정리했습니다'
+b4 = f"""<section class="pg-hero">
+  <div class="wrap">
+    <p class="label"><i></i>Guide · 브리프</p>
+    <h1>브랜드 영상 제작 의뢰,<br>브리프에는 무엇을 적을까</h1>
+    <p class="lead">제작사에 보내는 첫 문서가 브리프입니다. 길 필요는 없지만, 몇 가지가 빠지면 견적도 기획도 서로 다른 그림을 보고 시작하게 됩니다. 여러 제작 가이드가 공통으로 꼽는 항목을 숏드라마와 브랜드 필름에 맞춰 정리했습니다.</p>
+    <p class="meta">캠디먼트 스튜디오 · 2026년 12월 7일</p>
+  </div>
+</section>
+<section class="art">
+  <div class="wrap">
+    <div class="body">
+      <h2>브리프는 한두 장이면 충분합니다</h2>
+      <p>영상 기획 도구 Celtx의 가이드는 브리프 분량으로 한두 페이지를 권하고, 너무 막연한 브리프만큼 너무 많은 걸 담은 브리프도 피하라고 말합니다.<sup>3</sup><br>정해진 양식이 꼭 필요한 것도 아닙니다. 중요한 건 아래 항목이 빠짐없이, 구체적으로 적혀 있는지입니다.<sup>1</sup></p>
+      <h2>꼭 들어가야 할 여덟 가지</h2>
+      <ol>
+        <li><b>왜 만드는가</b> 인지도, 제품 이해, 구매, 채널 구독처럼 영상으로 얻고 싶은 것을 적습니다. 가능하면 조회수나 전환처럼 잴 수 있는 목표를 함께 둡니다.<sup>2 4</sup></li>
+        <li><b>누구에게 보여 주는가</b> ‘2030 여성’보다 ‘퇴근길에 릴스로 쇼핑 정보를 찾는 직장인’처럼 좁게 적을수록 이야기가 선명해집니다.<sup>2 3</sup></li>
+        <li><b>남기고 싶은 메시지 하나</b> 보고 난 사람이 기억할 핵심 한 가지와, 그것을 받쳐 줄 내용 몇 가지로 나눠 적습니다.<sup>2 3</sup></li>
+        <li><b>어디에 올리는가</b> 유튜브인지 릴스·쇼츠인지, 광고로 집행하는지에 따라 화면 비율과 자막, 길이가 달라집니다.<sup>1 2</sup></li>
+        <li><b>몇 편, 몇 분</b> 본편 외에 숏폼 클립이나 세로 버전이 필요하다면 이때 함께 적습니다.<sup>1 3</sup></li>
+        <li><b>참고 영상 두세 편</b> 링크만 보내기보다 색감, 속도, 말투처럼 무엇이 좋았는지 한 줄씩 붙이면 오해가 줄어듭니다.<sup>1 2</sup></li>
+        <li><b>일정</b> ‘최대한 빨리’ 대신 공개 날짜를 적고, 대본 확정과 촬영, 최종본처럼 중간 단계도 함께 정합니다.<sup>1 3</sup></li>
+        <li><b>예산 범위</b> 정확한 금액이 없어도 범위를 알려 주면 그 안에서 가능한 구성을 제안받을 수 있습니다.<sup>1 4</sup></li>
+      </ol>
+      <h2>흔히 빠지는 것</h2>
+      <ul>
+        <li><b>누가 확인하고 승인하는가</b> 검토할 사람과 최종 결정권자를 미리 적어 두면 중간에 방향이 바뀌는 일이 줄어듭니다. 여러 가이드가 제작 전에 관계자 합의를 받아 두라고 권합니다.<sup>3 4</sup></li>
+        <li><b>쓸 수 있는 자료</b> 브랜드 가이드라인, 기존 촬영본, 제품 이미지처럼 이미 있는 자료를 알려 주면 제작 범위가 정확해집니다.<sup>1 2</sup></li>
+        <li><b>촬영 조건</b> 원하는 장소나 출연자, 다국어 자막·내레이션이 필요한지도 브리프 단계에서 정해 두는 편이 좋습니다.<sup>1</sup></li>
+      </ul>
+      <h2>숏드라마라면 하나 더: 제품이 이야기에서 맡을 역할</h2>
+      <p>브랜드 숏드라마는 제품을 화면에 오래 비추는 것보다, 제품이 사건을 열거나 푸는 장치가 될 때 끝까지 보게 됩니다. 브리프에 제품의 특징과 함께 실제 고객이 그 제품을 쓰는 장면이나 에피소드를 몇 가지 적어 주세요. 그 이야기들이 대본의 출발점이 됩니다.</p>
+      <div class="box">
+        <p><b>한 장짜리 브리프 예시 구성</b></p>
+        <p>목표 · 시청자 · 핵심 메시지 · 공개 채널 · 편수와 길이 · 참고 영상(좋았던 점) · 공개 날짜 · 예산 범위 · 승인자 · 제공 자료 · 제품이 등장하는 실제 고객 이야기</p>
+      </div>
+      <p>모든 칸을 채우지 못해도 괜찮습니다. 아직 정하지 못한 것은 정하지 못했다고 적어 주시면, 첫 대화에서 함께 정합니다. 예산을 정하는 기준은 <a href="/notes/short-drama-budget/">제작비 글</a>에, 편수와 길이는 <a href="/notes/short-drama-episodes/">편수·길이 글</a>에 정리해 두었습니다.</p>
+      {CTA}
+      <div class="srcs">
+        <p>출처</p>
+        <ol>
+          <li><a href="https://match.dropshot.io/blog/%EC%98%81%EC%83%81-%EA%B8%B0%ED%9A%8D%EC%95%88-%EC%93%B0%EB%8A%94-%EB%B2%95-%EC%A0%9C%EC%9E%91-%EC%9D%98%EB%A2%B0-%EC%A0%84-%EA%BC%AD-%EC%A0%95%ED%95%B4%EC%95%BC-%ED%95%98%EB%8A%94-6%EA%B0%80%EC%A7%80-12129" rel="noopener">드롭샷매치, 영상 기획안 쓰는 법: 제작 의뢰 전 꼭 정해야 하는 6가지 (2026)</a></li>
+          <li><a href="https://www.storyblocks.com/resources/blog/video-creative-brief-template-download" rel="noopener">Storyblocks, How to write a video brief (2025, 2026 갱신)</a></li>
+          <li><a href="https://blog.celtx.com/how-to-write-a-creative-brief-video/" rel="noopener">Celtx, How to Write a Creative Brief for Video Production (2026)</a></li>
+          <li><a href="https://asana.com/ko/resources/how-write-creative-brief-examples-template" rel="noopener">Asana, 크리에이티브 브리프 작성 완벽 가이드 (2026)</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>"""
+page(p4, f'{h4} | 캠디먼트 스튜디오 CMDMT', d4, b4, article_ld(p4, h4, d4, "2026-12-07"))
 
 # ---------- notes index ----------
 b0 = """<section class="pg-hero">
