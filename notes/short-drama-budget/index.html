@@ -334,6 +334,10 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
 .art th { width: 9em; font-weight: 700; }
 .art .srcs { margin-top: clamp(40px, 5vw, 60px); padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; letter-spacing: .02em; line-height: 1.9; color: var(--ink-soft); }
 .art .srcs ol { font-size: 12px; line-height: 1.9; }
+.art sup.fn { font-family: var(--mono); font-size: .62em; margin-left: 2px; white-space: nowrap; }
+.art sup.fn a { text-decoration: none; color: var(--accent); padding: 0 1px; }
+.art sup.fn a:hover { text-decoration: underline; }
+.art .srcs li:target { background: var(--paper-2); }
 .art .cta { margin-top: clamp(40px, 5vw, 60px); display: flex; flex-wrap: wrap; gap: 10px; }
 .art .cta a { text-decoration: none; }
 .reads { border-top: 1px solid var(--ink); max-width: 960px; }
@@ -371,7 +375,7 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
   <div class="wrap">
     <div class="body">
       <h2>예산을 움직이는 기본 요소</h2>
-      <p>기업과 영상 제작사를 연결하는 플랫폼 드롭샷매치는 예산에 영향을 주는 요소로 영상 길이, 촬영 포함 여부, 그래픽 포함 여부와 종류, 스튜디오나 모델 섭외 여부를 꼽습니다<br>예산을 정할 때 가장 중요한 기준으로 참고 영상을 듭니다<sup>1</sup></p>
+      <p>기업과 영상 제작사를 연결하는 플랫폼 드롭샷매치는 예산에 영향을 주는 요소로 영상 길이, 촬영 포함 여부, 그래픽 포함 여부와 종류, 스튜디오나 모델 섭외 여부를 꼽습니다<br>예산을 정할 때 가장 중요한 기준으로 참고 영상을 듭니다<sup class="fn"><a href="#src-1">[1]</a></sup></p>
       <h2>숏드라마에 맞춰 풀어 보면</h2>
       <ol>
         <li><b>편수와 길이</b> 편이 늘어나면 대본과 촬영 분량이 함께 늘어납니다</li>
@@ -387,7 +391,7 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
         <li><b>한 번 찍어 여러 번 씁니다</b> 본편과 숏폼 클립을 같은 촬영본으로 만들면 채널마다 따로 찍지 않아도 됩니다</li>
       </ul>
       <h2>견적을 요청하기 전에 정리하면 좋은 것</h2>
-      <p>드롭샷매치의 견적 요청서도 제작 목적과 영상 스타일, 일정, 편수, 길이, 예산, 참고 영상을 묻습니다<sup>2</sup><br>이 정도만 정리돼 있어도 첫 대화가 훨씬 구체적이 됩니다</p>
+      <p>드롭샷매치의 견적 요청서도 제작 목적과 영상 스타일, 일정, 편수, 길이, 예산, 참고 영상을 묻습니다<sup class="fn"><a href="#src-2">[2]</a></sup><br>이 정도만 정리돼 있어도 첫 대화가 훨씬 구체적이 됩니다</p>
       <ul>
         <li>영상으로 얻고 싶은 것 (인지도, 제품 이해, 구매 등)</li>
         <li>공개할 채널 (유튜브, 릴스·쇼츠, 광고 집행 여부)</li>
@@ -400,8 +404,8 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
       <div class="srcs">
         <p>출처</p>
         <ol>
-          <li><a href="https://docs.channel.io/dropshotmatch/ko/articles/%EB%B9%84%EA%B5%90-%EA%B2%AC%EC%A0%81-%EC%83%98%ED%94%8C-%EB%AF%B8%EB%A6%AC%EB%B3%B4%EA%B8%B0--3847d873" rel="noopener">드롭샷매치 고객센터, 비교 견적 샘플 미리보기</a></li>
-          <li><a href="https://docs.channel.io/dropshotmatch/ko/articles/%EB%B9%84%EA%B5%90-%EA%B2%AC%EC%A0%81-%EB%B0%9B%EA%B8%B0--88eb456d" rel="noopener">드롭샷매치 고객센터, 비교 견적 받기</a></li>
+          <li id="src-1"><a href="https://docs.channel.io/dropshotmatch/ko/articles/%EB%B9%84%EA%B5%90-%EA%B2%AC%EC%A0%81-%EC%83%98%ED%94%8C-%EB%AF%B8%EB%A6%AC%EB%B3%B4%EA%B8%B0--3847d873" rel="noopener">드롭샷매치 고객센터, 비교 견적 샘플 미리보기</a></li>
+          <li id="src-2"><a href="https://docs.channel.io/dropshotmatch/ko/articles/%EB%B9%84%EA%B5%90-%EA%B2%AC%EC%A0%81-%EB%B0%9B%EA%B8%B0--88eb456d" rel="noopener">드롭샷매치 고객센터, 비교 견적 받기</a></li>
         </ol>
       </div>
     </div>

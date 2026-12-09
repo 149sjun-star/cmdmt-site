@@ -334,6 +334,10 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
 .art th { width: 9em; font-weight: 700; }
 .art .srcs { margin-top: clamp(40px, 5vw, 60px); padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; letter-spacing: .02em; line-height: 1.9; color: var(--ink-soft); }
 .art .srcs ol { font-size: 12px; line-height: 1.9; }
+.art sup.fn { font-family: var(--mono); font-size: .62em; margin-left: 2px; white-space: nowrap; }
+.art sup.fn a { text-decoration: none; color: var(--accent); padding: 0 1px; }
+.art sup.fn a:hover { text-decoration: underline; }
+.art .srcs li:target { background: var(--paper-2); }
 .art .cta { margin-top: clamp(40px, 5vw, 60px); display: flex; flex-wrap: wrap; gap: 10px; }
 .art .cta a { text-decoration: none; }
 .reads { border-top: 1px solid var(--ink); max-width: 960px; }
@@ -371,10 +375,10 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
   <div class="wrap">
     <div class="body">
       <h2>최근 사례는 한 편 1분 안팎, 다섯 편</h2>
-      <p>신발 브랜드 크록스는 2026년 2월 숏드라마 앱 ReelShort에 ‘Charmed to Meet You’를 공개했습니다<br>다섯 편짜리 로맨틱 코미디이고 한 편은 60초에서 90초 사이입니다<sup>1</sup></p>
-      <p>이야기는 한 직원의 실제 경험에서 시작했습니다<br>주인공이 이웃의 크록스에 자기 지비츠 참을 하나 달아 두면서 두 사람의 주고받기가 시작되고, 제품이 그대로 이야기의 장치가 됩니다<sup>2</sup><br>공개 직후 앱에 올라 있던 250편이 넘는 작품 가운데 인기 4위까지 올랐다고 합니다<sup>2</sup></p>
+      <p>신발 브랜드 크록스는 2026년 2월 숏드라마 앱 ReelShort에 ‘Charmed to Meet You’를 공개했습니다<br>다섯 편짜리 로맨틱 코미디이고 한 편은 60초에서 90초 사이입니다<sup class="fn"><a href="#src-1">[1]</a></sup></p>
+      <p>이야기는 한 직원의 실제 경험에서 시작했습니다<br>주인공이 이웃의 크록스에 자기 지비츠 참을 하나 달아 두면서 두 사람의 주고받기가 시작되고, 제품이 그대로 이야기의 장치가 됩니다<sup class="fn"><a href="#src-2">[2]</a></sup><br>공개 직후 앱에 올라 있던 250편이 넘는 작품 가운데 인기 4위까지 올랐다고 합니다<sup class="fn"><a href="#src-2">[2]</a></sup></p>
       <h2>긴 호흡도 있습니다: 10분 단편 여덟 편</h2>
-      <p>BMW의 ‘The Hire’는 2001년과 2002년 두 시즌에 걸쳐 단편 여덟 편을 온라인에 공개했습니다<sup>3</sup><br>한 편은 평균 10분 정도이고, 여덟 편을 모두 합치면 64분 분량입니다<sup>4</sup><br>짧게 끊어 보는 숏드라마와 달리, 한 편 한 편을 완결된 단편으로 만든 방식입니다</p>
+      <p>BMW의 ‘The Hire’는 2001년과 2002년 두 시즌에 걸쳐 단편 여덟 편을 온라인에 공개했습니다<sup class="fn"><a href="#src-3">[3]</a></sup><br>한 편은 평균 10분 정도이고, 여덟 편을 모두 합치면 64분 분량입니다<sup class="fn"><a href="#src-4">[4]</a></sup><br>짧게 끊어 보는 숏드라마와 달리, 한 편 한 편을 완결된 단편으로 만든 방식입니다</p>
       <h2>공개할 채널이 길이를 정합니다</h2>
       <p>편수와 길이는 영상을 어디에 올리느냐에서 출발합니다</p>
       <ul>
@@ -392,10 +396,10 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
       <div class="srcs">
         <p>출처</p>
         <ol>
-          <li><a href="https://www.modernretail.co/marketing/brands-briefing-why-crocs-davids-bridal-and-stockx-are-embracing-episodic-content/" rel="noopener">Modern Retail, Brands Briefing: Why Crocs, David’s Bridal and StockX are embracing episodic content (2026)</a></li>
-          <li><a href="https://www.fastcompany.com/91543096/microdramas-just-might-be-the-next-metaverse" rel="noopener">Fast Company, Microdramas just might be the next metaverse (2026)</a></li>
-          <li><a href="https://press.bmwgroup.com/usa/article/detail/T0263898EN_US/bmw-of-north-america-announces-the-return-of-bmw-films-with-the-escape" rel="noopener">BMW of North America 보도자료 (2016)</a></li>
-          <li><a href="https://en.wikipedia.org/wiki/The_Hire" rel="noopener">Wikipedia, The Hire</a></li>
+          <li id="src-1"><a href="https://www.modernretail.co/marketing/brands-briefing-why-crocs-davids-bridal-and-stockx-are-embracing-episodic-content/" rel="noopener">Modern Retail, Brands Briefing: Why Crocs, David’s Bridal and StockX are embracing episodic content (2026)</a></li>
+          <li id="src-2"><a href="https://www.fastcompany.com/91543096/microdramas-just-might-be-the-next-metaverse" rel="noopener">Fast Company, Microdramas just might be the next metaverse (2026)</a></li>
+          <li id="src-3"><a href="https://press.bmwgroup.com/usa/article/detail/T0263898EN_US/bmw-of-north-america-announces-the-return-of-bmw-films-with-the-escape" rel="noopener">BMW of North America 보도자료 (2016)</a></li>
+          <li id="src-4"><a href="https://en.wikipedia.org/wiki/The_Hire" rel="noopener">Wikipedia, The Hire</a></li>
         </ol>
       </div>
     </div>

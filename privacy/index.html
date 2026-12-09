@@ -333,6 +333,10 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
 .art th { width: 9em; font-weight: 700; }
 .art .srcs { margin-top: clamp(40px, 5vw, 60px); padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; letter-spacing: .02em; line-height: 1.9; color: var(--ink-soft); }
 .art .srcs ol { font-size: 12px; line-height: 1.9; }
+.art sup.fn { font-family: var(--mono); font-size: .62em; margin-left: 2px; white-space: nowrap; }
+.art sup.fn a { text-decoration: none; color: var(--accent); padding: 0 1px; }
+.art sup.fn a:hover { text-decoration: underline; }
+.art .srcs li:target { background: var(--paper-2); }
 .art .cta { margin-top: clamp(40px, 5vw, 60px); display: flex; flex-wrap: wrap; gap: 10px; }
 .art .cta a { text-decoration: none; }
 .reads { border-top: 1px solid var(--ink); max-width: 960px; }

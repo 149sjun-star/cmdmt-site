@@ -28,6 +28,10 @@ extra = """
 .art th { width: 9em; font-weight: 700; }
 .art .srcs { margin-top: clamp(40px, 5vw, 60px); padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; letter-spacing: .02em; line-height: 1.9; color: var(--ink-soft); }
 .art .srcs ol { font-size: 12px; line-height: 1.9; }
+.art sup.fn { font-family: var(--mono); font-size: .62em; margin-left: 2px; white-space: nowrap; }
+.art sup.fn a { text-decoration: none; color: var(--accent); padding: 0 1px; }
+.art sup.fn a:hover { text-decoration: underline; }
+.art .srcs li:target { background: var(--paper-2); }
 .art .cta { margin-top: clamp(40px, 5vw, 60px); display: flex; flex-wrap: wrap; gap: 10px; }
 .art .cta a { text-decoration: none; }
 .reads { border-top: 1px solid var(--ink); max-width: 960px; }
@@ -70,7 +74,19 @@ FOOT = """<footer>
 </footer>"""
 
 
+def footnotes(body):
+    # 본문 <sup>2 4</sup> → [2][4] 링크, 출처 목록 <li>에 src-번호 id
+    body = re.sub(r'<sup>([\d ]+)</sup>',
+                  lambda m: '<sup class="fn">' + ''.join(f'<a href="#src-{n}">[{n}]</a>' for n in m.group(1).split()) + '</sup>',
+                  body)
+    def number_srcs(m):
+        k = iter(range(1, 100))
+        return re.sub(r'<li>', lambda _: f'<li id="src-{next(k)}">', m.group(0))
+    return re.sub(r'<div class="srcs">.*?</ol>', number_srcs, body, flags=re.S)
+
+
 def page(path, title, desc, body, ld=None, noindex=False):
+    body = footnotes(body)
     url = 'https://cmdmt.com' + path
     ldtag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ''
     robots = '<meta name="robots" content="noindex">\n' if noindex else ''

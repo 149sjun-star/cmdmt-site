@@ -334,6 +334,10 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
 .art th { width: 9em; font-weight: 700; }
 .art .srcs { margin-top: clamp(40px, 5vw, 60px); padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; letter-spacing: .02em; line-height: 1.9; color: var(--ink-soft); }
 .art .srcs ol { font-size: 12px; line-height: 1.9; }
+.art sup.fn { font-family: var(--mono); font-size: .62em; margin-left: 2px; white-space: nowrap; }
+.art sup.fn a { text-decoration: none; color: var(--accent); padding: 0 1px; }
+.art sup.fn a:hover { text-decoration: underline; }
+.art .srcs li:target { background: var(--paper-2); }
 .art .cta { margin-top: clamp(40px, 5vw, 60px); display: flex; flex-wrap: wrap; gap: 10px; }
 .art .cta a { text-decoration: none; }
 .reads { border-top: 1px solid var(--ink); max-width: 960px; }
@@ -371,20 +375,20 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
   <div class="wrap">
     <div class="body">
       <h2>언제 표시해야 할까</h2>
-      <p>기준은 공정거래위원회의 ‘추천·보증 등에 관한 표시·광고 심사지침’입니다<br>광고주와 콘텐츠를 올리는 쪽 사이에 경제적 이해관계가 있으면 그 사실을 공개해야 합니다<sup>1</sup><br>제품을 무료로 받았다면 ‘상품 협찬’, 광고비를 받았다면 ‘광고’처럼 대가의 종류가 드러나는 말로 씁니다<sup>2</sup></p>
-      <p>이 지침은 법령 그 자체는 아니지만, 표시광고법이 금지하는 기만적인 광고에 해당하는지 판단할 때 쓰는 공정위의 실무 기준입니다<sup>3</sup></p>
+      <p>기준은 공정거래위원회의 ‘추천·보증 등에 관한 표시·광고 심사지침’입니다<br>광고주와 콘텐츠를 올리는 쪽 사이에 경제적 이해관계가 있으면 그 사실을 공개해야 합니다<sup class="fn"><a href="#src-1">[1]</a></sup><br>제품을 무료로 받았다면 ‘상품 협찬’, 광고비를 받았다면 ‘광고’처럼 대가의 종류가 드러나는 말로 씁니다<sup class="fn"><a href="#src-2">[2]</a></sup></p>
+      <p>이 지침은 법령 그 자체는 아니지만, 표시광고법이 금지하는 기만적인 광고에 해당하는지 판단할 때 쓰는 공정위의 실무 기준입니다<sup class="fn"><a href="#src-3">[3]</a></sup></p>
       <h2>영상에서는 어디에 넣을까</h2>
       <ul>
-        <li><b>제목이나 영상 안</b> 동영상이 중심인 콘텐츠는 게시물 제목이나 영상 안에 표시 문구를 넣습니다<sup>4</sup></li>
-        <li><b>시작과 끝, 그리고 반복</b> 영상 전체가 제품을 알리는 내용이라면 시작과 끝에 넣고 중간에도 반복합니다<br>일부 구간만 해당한다면 그 구간의 시작과 끝에 넣습니다<sup>1</sup></li>
-        <li><b>유튜브 배너만으로는 부족</b> 유튜브의 ‘유료 광고 포함’ 배너는 영상 시작 부분에만 나오므로 중간과 끝에는 따로 표시해야 합니다<sup>2</sup></li>
+        <li><b>제목이나 영상 안</b> 동영상이 중심인 콘텐츠는 게시물 제목이나 영상 안에 표시 문구를 넣습니다<sup class="fn"><a href="#src-4">[4]</a></sup></li>
+        <li><b>시작과 끝, 그리고 반복</b> 영상 전체가 제품을 알리는 내용이라면 시작과 끝에 넣고 중간에도 반복합니다<br>일부 구간만 해당한다면 그 구간의 시작과 끝에 넣습니다<sup class="fn"><a href="#src-1">[1]</a></sup></li>
+        <li><b>유튜브 배너만으로는 부족</b> 유튜브의 ‘유료 광고 포함’ 배너는 영상 시작 부분에만 나오므로 중간과 끝에는 따로 표시해야 합니다<sup class="fn"><a href="#src-2">[2]</a></sup></li>
       </ul>
       <h2>피해야 할 표시</h2>
       <ul>
-        <li>‘더보기’를 눌러야 보이는 설명란, 게시물 중간, 댓글, 별도 페이지에만 적는 것<sup>1</sup></li>
-        <li>‘sponsored’, ‘partner’, ‘thanks to’, ‘Collaboration’처럼 대가 관계가 분명하지 않은 표현<sup>1</sup></li>
+        <li>‘더보기’를 눌러야 보이는 설명란, 게시물 중간, 댓글, 별도 페이지에만 적는 것<sup class="fn"><a href="#src-1">[1]</a></sup></li>
+        <li>‘sponsored’, ‘partner’, ‘thanks to’, ‘Collaboration’처럼 대가 관계가 분명하지 않은 표현<sup class="fn"><a href="#src-1">[1]</a></sup></li>
       </ul>
-      <p>대신 ‘유료 광고 포함’, ‘광고’, ‘협찬 받음’처럼 누구나 바로 알아볼 수 있는 말을 씁니다<sup>3</sup></p>
+      <p>대신 ‘유료 광고 포함’, ‘광고’, ‘협찬 받음’처럼 누구나 바로 알아볼 수 있는 말을 씁니다<sup class="fn"><a href="#src-3">[3]</a></sup></p>
       <h2>이야기를 해치지 않고 넣는 방법</h2>
       <p>숏드라마는 첫 몇 초에 이야기로 끌어들여야 해서, 표시 문구를 어디에 둘지 미리 설계해 두는 편이 좋습니다</p>
       <ul>
@@ -401,10 +405,10 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
       <div class="srcs">
         <p>출처</p>
         <ol>
-          <li><a href="https://www.inews24.com/view/1295063" rel="noopener">아이뉴스24, 내일부터 ‘뒷광고’ 금지 … 공정위, 가이드라인 발표 (2020)</a></li>
-          <li><a href="https://news.tf.co.kr/read/ogmeta/1809883.htm" rel="noopener">더팩트, 내일부터 SNS ‘뒷광고’ 금지 … 협찬·광고 명확히 밝혀야 (2020)</a></li>
-          <li><a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=228953" rel="noopener">법률신문, 공정거래위원회 ‘추천·보증 심사지침’ 칼럼</a></li>
-          <li><a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=164043" rel="noopener">법률신문, 개정 추천·보증 심사지침 해설</a></li>
+          <li id="src-1"><a href="https://www.inews24.com/view/1295063" rel="noopener">아이뉴스24, 내일부터 ‘뒷광고’ 금지 … 공정위, 가이드라인 발표 (2020)</a></li>
+          <li id="src-2"><a href="https://news.tf.co.kr/read/ogmeta/1809883.htm" rel="noopener">더팩트, 내일부터 SNS ‘뒷광고’ 금지 … 협찬·광고 명확히 밝혀야 (2020)</a></li>
+          <li id="src-3"><a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=228953" rel="noopener">법률신문, 공정거래위원회 ‘추천·보증 심사지침’ 칼럼</a></li>
+          <li id="src-4"><a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=164043" rel="noopener">법률신문, 개정 추천·보증 심사지침 해설</a></li>
         </ol>
       </div>
     </div>
