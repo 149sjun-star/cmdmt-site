@@ -368,6 +368,62 @@ b4 = f"""<section class="pg-hero">
 </section>"""
 page(p4, f'{h4} | 캠디먼트 스튜디오 CMDMT', d4, b4, article_ld(p4, h4, d4, "2026-12-07"))
 
+# ---------- 5. 성과 지표 ----------
+p5 = '/notes/short-drama-metrics/'
+h5 = '브랜드 숏드라마, 성과는 무엇으로 잴까'
+d5 = '조회수만으로는 브랜드 숏드라마의 성과를 알기 어렵습니다 플랫폼마다 다른 조회 기준과 시청 지속률, 공유·저장, 브랜드 리프트까지 기획 단계에서 정해 둘 지표를 정리했습니다'
+b5 = f"""<section class="pg-hero">
+  <div class="wrap">
+    <p class="label"><i></i>Guide · 성과 지표</p>
+    <h1>브랜드 숏드라마,<br>성과는 무엇으로 잴까</h1>
+    <p class="lead">공개하고 나면 가장 먼저 보는 숫자는 조회수입니다. 하지만 조회수는 플랫폼마다 세는 방식이 다르고, 이야기가 제 역할을 했는지까지 알려 주지는 않습니다. 기획 단계에서 함께 정해 두면 좋은 지표를 네 갈래로 정리했습니다.</p>
+    <p class="meta">캠디먼트 스튜디오 · 2026년 12월 14일</p>
+  </div>
+</section>
+<section class="art">
+  <div class="wrap">
+    <div class="body">
+      <h2>1. 조회수: 플랫폼마다 기준이 다릅니다</h2>
+      <p>같은 ‘1회 조회’라도 어디서 세느냐에 따라 뜻이 달라집니다. 마케팅 매체 MarTech의 정리에 따르면 페이스북·인스타그램 광고는 3초 재생을 조회로 보고, 유튜브 광고(트루뷰)는 30초를 보거나 광고와 상호작용했을 때 조회로 셉니다.<sup>1</sup><br>메타의 ThruPlay는 15초 이상 보거나, 그보다 짧은 영상이면 끝까지 본 경우를 셉니다. 2026년 11월에는 6초 기준을 고를 수 있게 됐다는 보도도 나왔습니다.<sup>2</sup></p>
+      <p>광고로 집행하지 않는 유튜브 영상의 조회수는 재생이 시작되면 집계됩니다.<sup>3</sup><br>그래서 채널이 다른 두 영상의 조회수를 나란히 놓고 비교하기보다, 같은 채널 안에서 아래 지표를 함께 보는 편이 정확합니다.</p>
+      <h2>2. 끝까지 봤는가: 시청 지속률</h2>
+      <p>숏드라마에서 가장 중요한 숫자는 사람들이 이야기를 따라왔는지입니다.</p>
+      <ul>
+        <li><b>평균 시청 지속 시간</b> 유튜브는 시청한 사람들이 평균 몇 분을 봤는지 보여 줍니다.<sup>3 4</sup></li>
+        <li><b>처음 30초</b> 유튜브 시청 지속률 보고서의 ‘인트로’ 항목은 30초가 지난 뒤에도 남아 있는 시청자 비율입니다. 도입부가 시청자를 붙잡았는지 바로 알 수 있습니다.<sup>4</sup></li>
+        <li><b>올라가는 곳과 꺼지는 곳</b> 그래프가 솟는 구간은 다시 보거나 공유한 장면이고, 꺼지는 구간은 사람들이 떠나거나 건너뛴 장면입니다.<sup>4</sup><br>다음 편이나 다음 작품의 대본을 고칠 때 가장 쓸모 있는 자료입니다.</li>
+        <li><b>릴스 평균 시청 시간</b> 인스타그램 릴스에서는 총 시청 시간을 처음 재생 수로 나눈 평균 시청 시간을 봅니다. 다시 보기는 분모에서 빠집니다.<sup>5</sup></li>
+      </ul>
+      <p>유튜브의 주요 구간 분석은 60초 이상이면서 조회 100회 이상인 영상에만 나옵니다.<sup>4</sup><br>아주 짧은 편이나 공개 초기에는 숫자가 보이지 않을 수 있습니다.</p>
+      <h2>3. 이야기에 반응했는가: 공유·저장·댓글</h2>
+      <p>릴스 분석 지표에는 좋아요, 댓글, 저장, 공유, 그리고 릴스를 보고 계정을 팔로우한 수가 들어 있습니다.<sup>5</sup><br>이 가운데 공유는 남에게 보여 줄 만하다고 느꼈다는 뜻이고, 저장은 나중에 다시 보고 싶다는 뜻입니다.<sup>5</sup><br>숏드라마라면 댓글에 등장인물 이름이나 다음 편 이야기가 나오는지도 함께 보면, 사람들이 광고가 아니라 이야기로 받아들였는지 짐작할 수 있습니다.</p>
+      <h2>4. 브랜드가 남았는가: 브랜드 리프트</h2>
+      <p>유튜브에 광고로 집행한다면 구글의 브랜드 리프트 조사를 검토할 수 있습니다. 광고를 본 사람과 볼 수 있었지만 보지 않은 사람에게 짧은 설문을 보여 주고, 두 집단의 답 차이로 광고 회상, 브랜드 인지, 고려 의향이 얼마나 올랐는지 잽니다.<sup>6</sup><br>모든 계정에서 쓸 수 있는 것은 아니고 구글 담당자를 통해 신청해야 하며, 조사 기간 동안 최소 집행 금액을 채워야 합니다.<sup>6</sup></p>
+      <p>광고 집행 없이 채널에만 올린다면, 공개 전후로 브랜드 이름 검색량이나 자사몰 유입이 어떻게 달라졌는지를 함께 기록해 두는 방법도 있습니다.</p>
+      <h2>시리즈라면: 편마다 따로 봅니다</h2>
+      <p>여러 편으로 나눈 숏드라마는 1화 조회수만 보면 판단이 흐려집니다. 편별 조회수가 어디서 크게 줄어드는지, 각 편의 처음 30초 지속률이 어떻게 변하는지를 나란히 놓으면 어느 편의 끝맺음이 다음 편으로 이어지지 못했는지가 보입니다.</p>
+      <div class="box">
+        <p><b>기획 단계에서 정해 둘 것</b></p>
+        <p>목표 한 가지(인지 · 이해 · 구매 · 구독) · 그 목표를 보여 줄 주 지표 하나와 보조 지표 두세 개 · 비교 기준(같은 채널의 이전 영상) · 숫자를 확인할 날짜(공개 1주 · 4주 뒤)</p>
+      </div>
+      <p>목표와 지표는 브리프에 함께 적어 두면 제작사와 같은 기준으로 결과를 볼 수 있습니다. 브리프에 들어갈 항목은 <a href="/notes/video-production-brief/">브리프 글</a>에, 편수와 길이는 <a href="/notes/short-drama-episodes/">편수·길이 글</a>에 정리해 두었습니다.</p>
+      {CTA}
+      <div class="srcs">
+        <p>출처</p>
+        <ol>
+          <li><a href="https://martech.org/whats-a-video-view-on-facebook-only-3-seconds-vs-30-at-youtube/" rel="noopener">MarTech, What counts as a video view? (2022)</a></li>
+          <li><a href="https://ppc.land/six-seconds-can-now-count-as-a-watched-video-ad-on-meta/" rel="noopener">PPC Land, Six seconds can now count as a watched video ad on Meta (2026)</a></li>
+          <li><a href="https://support.google.com/youtube/answer/9313698?hl=en" rel="noopener">YouTube Help, Understand your YouTube engagement</a></li>
+          <li><a href="https://support.google.com/youtube/answer/9314415?hl=en" rel="noopener">YouTube Help, Measure key moments for audience retention</a></li>
+          <li><a href="https://sproutsocial.com/insights/instagram-reels-analytics/" rel="noopener">Sprout Social, Instagram Reels analytics (2025, 2026 갱신)</a></li>
+          <li><a href="https://support.google.com/google-ads/answer/9049825?hl=en" rel="noopener">Google Ads Help, About Brand Lift</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>"""
+page(p5, f'{h5} | 캠디먼트 스튜디오 CMDMT', d5, b5, article_ld(p5, h5, d5, "2026-12-14"))
+
 # ---------- notes index ----------
 b0 = """<section class="pg-hero">
   <div class="wrap">
