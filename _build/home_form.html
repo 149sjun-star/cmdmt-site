@@ -1,0 +1,13 @@
+<form class="ask-form" id="ask" aria-label="협찬 문의 양식" data-clarity-mask="true">
+      <div class="r2"><label>회사 · 브랜드<input name="company" required autocomplete="organization"></label><label>담당자 이름<input name="name" required autocomplete="name"></label></div>
+      <div class="r2"><label>이메일<input type="email" name="email" required autocomplete="email"></label><label>전화 (선택)<input type="tel" name="phone" autocomplete="tel"></label></div>
+      <div class="r2"><label>제품이나 서비스 링크 (선택)<input name="product" inputmode="url"></label><label>공개 희망 시기 (선택)<input name="when" placeholder="예) 3월 중"></label></div>
+      <div class="r2"><label>예산 범위 (선택)<select name="budget"><option value="">선택해 주세요</option><option>아직 정하지 않았어요</option><option>500만 원 미만</option><option>500만 ~ 1,500만 원</option><option>1,500만 ~ 3,000만 원</option><option>3,000만 원 이상</option></select></label><label>어떻게 알게 되셨나요 (선택)<select name="source"><option value="">선택해 주세요</option><option>인스타그램</option><option>유튜브</option><option>검색 (구글 · 네이버 등)</option><option>커뮤니티 · 칼럼 글</option><option>지인 소개 · 기존 거래</option><option>기타</option></select></label></div>
+      <label>내용<textarea name="message" required placeholder="알리고 싶은 점, 참고할 영상이 있으면 적어 주세요"></textarea></label>
+      <input type="hidden" name="kind" value="브랜드 단편 · 숏드라마">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="agree"><input type="checkbox" name="agree" required> <span>개인정보 수집·이용에 동의합니다 <a href="/privacy/">처리방침 보기</a></span></label>
+      <p class="pnote">수집 항목: 회사·브랜드, 담당자 이름, 이메일, 전화(선택), 문의 내용 / 목적: 문의 확인과 답변 / 보유 기간: 문의일로부터 1년<br>보낸 내용은 Google LLC(미국)의 Google 설문지에 저장됩니다 (국외 이전)<br>동의하지 않아도 되며, 이 경우 왼쪽 메일이나 전화로 문의할 수 있습니다</p>
+      <button class="btn solid" type="submit">문의 보내기</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>

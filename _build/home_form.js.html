@@ -1,0 +1,31 @@
+<script>
+(function () {
+  var f = document.getElementById('ask'); if (!f) return;
+  var GF = { action: 'https://docs.google.com/forms/d/e/1FAIpQLScknIMHXXbi9NIgCyypMZID3nhdz8l4n_hN0kDUsbA_-lo3WA/formResponse', map: { company: 'entry.899515312', name: 'entry.789782691', email: 'entry.370734278', phone: 'entry.63910434', kind: 'entry.1615757562', budget: 'entry.405451735', when: 'entry.196404917', source: 'entry.2012084949', message: 'entry.324121692', agree: 'entry.1555752353' } };
+  var msg = f.querySelector('.msg'), btn = f.querySelector('button[type=submit]');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var el = f.elements; if (el.website.value) return;
+    if (!f.reportValidity()) return;
+    var body = new URLSearchParams();
+    Object.keys(GF.map).forEach(function (k) {
+      var v = el[k].type === 'checkbox' ? (el[k].checked ? '동의' : '') : el[k].value;
+      if (k === 'message') { var NL = String.fromCharCode(10); v = '[협찬 문의 · cmdmt.com]' + (el.product.value.trim() ? NL + '제품: ' + el.product.value.trim() : '') + NL + NL + v; }
+      body.append(GF.map[k], v.trim());
+    });
+    btn.disabled = true; msg.textContent = '보내는 중';
+    fetch(GF.action, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
+      f.reset(); msg.textContent = '문의가 접수됐어요 확인하고 메일로 답장드릴게요';
+      if (window.gtag) gtag('event', 'generate_lead');
+    }).catch(function () {
+      var mail = 'mailto:149sjun@gmail.com?subject=' + encodeURIComponent('[cmdmt.com 협찬 문의] ' + el.company.value) + '&body=' + encodeURIComponent(el.message.value);
+      var a = document.createElement('a'); a.href = mail; a.textContent = '메일로 보내기';
+      msg.textContent = '전송이 되지 않았어요 '; msg.appendChild(a);
+    }).then(function () { btn.disabled = false; });
+  });
+})();
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="mailto:"], a[href^="tel:"]');
+  if (a && window.gtag) gtag('event', 'contact_click', { method: a.getAttribute('href').indexOf('tel:') === 0 ? 'phone' : 'email' });
+});
+</script>
