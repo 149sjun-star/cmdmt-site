@@ -319,6 +319,17 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
 .pg-hero h1 mark { color: var(--accent); }
 .pg-hero .lead { margin-top: clamp(22px, 3vw, 36px); max-width: 30em; font-size: clamp(16px, 1.6vw, 21px); color: var(--ink-soft); }
 .pg-hero .cta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-g { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: end; }
+.hero-g h1 { font-size: clamp(44px, 6.8vw, 112px); }
+.pg-hero .from { margin-top: 14px; font-size: clamp(15px, 1.4vw, 18px); font-weight: 700; }
+.pg-hero .from b { color: var(--accent); }
+.hero-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1vw, 14px); }
+.hero-reels img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: var(--night); }
+.hero-reels p { margin-top: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--ink-soft); }
+.hero-reels b { display: block; color: var(--ink); font-family: var(--body); font-size: 14px; }
+.hero-reels .cap { grid-column: 1 / -1; margin-top: 0; }
+.hero-reels a:hover img { opacity: .85; }
+@media (max-width: 900px) { .hero-g { grid-template-columns: 1fr; } .hero-reels { max-width: 440px; } }
 .nums .g.two { grid-template-columns: 1fr 1fr; } .nums .g.three { grid-template-columns: repeat(3, 1fr); }
 .src { margin-top: 26px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--on-night-soft); line-height: 1.8; }
 .src a { text-decoration: underline; text-underline-offset: 3px; }
@@ -366,11 +377,20 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
 </header>
 <main>
 <section class="pg-hero">
-  <div class="wrap">
+  <div class="wrap hero-g">
+    <div>
     <p class="label"><i></i>Branded Short Drama</p>
     <h1>브랜디드<br><mark>숏드라마</mark> 제작</h1>
     <p class="lead">광고는 넘겨도 이야기는 끝까지 봅니다<br>캠디먼트 스튜디오는 브랜드가 이야기의 열쇠가 되는 숏드라마와 단편을 기획부터 편집까지 만듭니다</p>
+    <p class="from"><b>13픽쳐쇼</b>를 만드는 스튜디오입니다</p>
     <div class="cta"><a class="btn fill" href="/#contact">프로젝트 문의 <span class="ar">→</span></a><a class="btn" href="/#works">작업 보기 <span class="ar">→</span></a></div>
+    </div>
+    <div class="hero-reels">
+      <a href="#proof"><img src="/img/reel-13p-01.jpg" alt="13픽쳐쇼 릴스 중고거래" width="720" height="1280"><p><b>중고거래</b>130만 회</p></a>
+      <a href="#proof"><img src="/img/reel-13p-02.jpg" alt="13픽쳐쇼 릴스 엘리베이터" width="720" height="1280"><p><b>엘리베이터</b>120만 회</p></a>
+      <a href="#proof"><img src="/img/reel-13p-03.jpg" alt="13픽쳐쇼 릴스 뺑소니 목격자" width="720" height="1280"><p><b>뺑소니 목격자</b>87만 회</p></a>
+      <p class="cap">13픽쳐쇼 인스타그램 릴스 · 2026년 12월 1일 기준</p>
+    </div>
   </div>
 </section>
 
@@ -385,7 +405,7 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="proof">
   <div class="wrap">
     <div class="head">
       <div>
