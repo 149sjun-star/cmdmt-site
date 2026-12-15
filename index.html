@@ -915,7 +915,8 @@ dialog::backdrop { background: rgba(11, 11, 12, .82); }
       if (window.gtag) gtag('event', 'generate_lead');
     }).catch(function () {
       var mail = 'mailto:149sjun@gmail.com?subject=' + encodeURIComponent('[cmdmt.com 문의] ' + el.company.value) + '&body=' + encodeURIComponent(el.message.value);
-      msg.innerHTML = '전송이 되지 않았어요 <a href="' + mail + '">메일로 보내기</a>';
+      var a = document.createElement('a'); a.href = mail; a.textContent = '메일로 보내기';
+      msg.textContent = '전송이 되지 않았어요 '; msg.appendChild(a);
     }).then(function () { btn.disabled = false; });
   });
 })();
