@@ -22,7 +22,7 @@ h2{font-size:clamp(34px,5vw,72px);line-height:1.15;margin-bottom:clamp(24px,3vw,
 .btn{display:inline-block;padding:14px 24px;border:2px solid currentColor;font-weight:700;font-size:16px;text-decoration:none}
 .btn.solid{background:#fff;color:#000;border-color:#fff}.btn:hover{background:var(--green);border-color:var(--green);color:#fff}
 /* hero */
-.hero{background:#000;color:#fff;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.hero{background:#000;color:#fff;display:flex;flex-direction:column;overflow:hidden}
 .hud{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;font-size:14px}
 .hud .name{font-size:20px;text-decoration:none;letter-spacing:.01em}
 .hud nav a{margin-left:20px;font-weight:500}
