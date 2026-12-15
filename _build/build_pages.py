@@ -4,7 +4,7 @@ from noperiod import transform
 from notes import reads_html
 
 site = str(pathlib.Path(__file__).resolve().parent.parent)
-src = open(f'{site}/index.html').read()
+src = open(f'{site}/_build/legacy_index.html').read()  # 가이드 글은 예전 홈 스타일을 그대로 씀 (2026-12-16 홈 개편)
 style = re.search(r'<style>(.*?)</style>', src, re.S).group(1)
 extra = """
 /* article pages */
